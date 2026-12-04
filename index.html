@@ -81,6 +81,7 @@ h1{margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em
 mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 1px}
 .cols,.row{display:grid;grid-template-columns:1.15fr 1.5fr repeat(4,.95fr);gap:8px;align-items:center;padding:0 20px}
 .calc .cols,.calc .row{grid-template-columns:1.05fr 1.35fr repeat(4,.9fr) 1.25fr}
+.calc.cfm .cols,.calc.cfm .row{grid-template-columns:1fr 1.25fr repeat(4,.8fr) 1fr 1fr}
 .cols{color:var(--sub);font-size:12px;padding-top:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .cols span:nth-child(n+3){text-align:right}
 .row{padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--line);transition:background .12s}
@@ -95,7 +96,9 @@ mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 1px}
 .total{font-weight:600}
 .outk{font-weight:700;color:var(--blue)}
 .outk b{font-size:18px;font-weight:700}
-.num.outk small{display:none;color:var(--blue);opacity:.7;font-weight:400}
+.outm{font-weight:700;font-size:18px}
+.outm.na{font-weight:400;color:var(--faint);font-size:16px}
+.gmeta em{font-style:normal;color:var(--blue)}
 .total .lbl{font-weight:400}
 .rounds b{display:inline-block;min-width:44px;text-align:center;background:var(--blue-soft);color:var(--blue);
   border-radius:999px;padding:3px 10px;font-weight:700;font-size:15px}
@@ -123,12 +126,13 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;l
   .num small{display:none}
   .pgrid{gap:10px}
   .pbox input{font-size:18px;padding-right:58px}
-  .calc .row{grid-template-columns:repeat(4,1fr)}
-  .outk{grid-column:1/-1;display:flex!important;align-items:center;justify-content:space-between;background:var(--blue-soft);
-    border-radius:12px;padding:10px 14px;text-align:left!important;margin-top:2px}
-  .outk .lbl{margin:0!important;font-size:13px!important;color:var(--blue)!important}
+  .calc .row,.calc.cfm .row{grid-template-columns:repeat(4,1fr)}
+  .outk,.outm{grid-column:span 2;display:flex!important;flex-direction:column;align-items:flex-start;background:var(--blue-soft);
+    border-radius:12px;padding:10px 14px;text-align:left!important;margin-top:2px;color:var(--blue)!important;font-size:21px!important;font-weight:700!important}
+  .outk.solo{grid-column:1/-1}
+  .outm.na{display:none!important}
+  .outk .lbl,.outm .lbl{display:block!important;margin:0 0 2px!important;font-size:12px!important;font-weight:400;color:var(--blue)!important}
   .outk b{font-size:21px}
-  .outk small{display:inline!important;font-size:12px;margin-left:4px}
   .rounds b{min-width:0;padding:2px 9px;font-size:14px}
 }
 </style>
@@ -175,6 +179,7 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;l
 </div>
 
 <script src="data.js"></script>
+<script src="cf.js"></script>
 <script>
 (function(){
   var D = window.FABRIC_DATA, out = document.getElementById("out");
@@ -198,9 +203,28 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;l
   function parseNum(v){ var n = parseFloat(String(v).replace(/,/g,"").trim()); return isFinite(n) && n > 0 ? n : null; }
   function kg(v){ return (Math.round(v*10)/10).toLocaleString("en-US",{maximumFractionDigits:1}); }
   var calc = null; // {t, l} 两项都有效时启用
+  // KG->M 系数: 布号以 clothNo 开头即匹配, 多个匹配取最长
+  var CF = (window.CF_TABLE || []).map(function(x){ return {k:String(x.clothNo||"").trim().toUpperCase(), v:Number(x.cf)}; })
+              .filter(function(x){ return x.k && x.v > 0; });
+  var hasCf = CF.length > 0, cfCache = {};
+  function cfOf(fabric){
+    if(fabric in cfCache) return cfCache[fabric];
+    var f = fabric.toUpperCase(), best = null;
+    CF.forEach(function(x){ if(f.indexOf(x.k) === 0 && (!best || x.k.length >= best.k.length)) best = x; });
+    return cfCache[fabric] = best ? best.v : null;
+  }
+  function whole(v){ return Math.round(+v.toFixed(6)); }          // 四舍五入取整
+  function intFmt(v){ return v.toLocaleString("en-US"); }
   function num(label, v, extra, cls){
     var na = v == null;
     return '<div class="num '+(cls||"")+(na?" na":"")+'"><span class="lbl">'+label+'</span>'+f1(v)+(extra||"")+'</div>';
+  }
+  function dayCells(r){
+    var dayKg = whole(calc.t*calc.l*r.rounds), cf = hasCf ? cfOf(r.fabric) : null;
+    var h = '<div class="num outk'+(cf ? '' : ' solo')+'"><span class="lbl">每日产出(KG)</span><b>'+intFmt(dayKg)+'</b></div>';
+    if(hasCf) h += cf ? '<div class="num outm"><span class="lbl">每日产出(M)</span>'+intFmt(whole(dayKg*cf))+'</div>'
+                      : '<div class="num outm na" title="该布号未配置 KG→M 系数">—</div>';
+    return h;
   }
   function rowHtml(r){
     return '<div class="row">'+
@@ -210,14 +234,14 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;l
       num("D070(小时)", r.d070, r.n070 != null ? "<small>"+r.n070+" 样本</small>" : "")+
       num("总耗时(小时)", r.total, "", "total")+
       '<div class="num rounds"><span class="lbl">预计轮数</span><b>'+f1(r.rounds)+'</b></div>'+
-      (calc ? '<div class="num outk"><span class="lbl">每日产出</span><span><b>'+kg(calc.t*calc.l*r.rounds)+'</b> <small>KG</small></span></div>' : '')+
+      (calc ? dayCells(r) : '')+
     '</div>';
   }
   function groupHtml(name, term){
     var list = fabrics[name].slice();
     if(sortKey !== "shade") list.sort(function(a,b){ return sortKey==="rounds" ? b.rounds-a.rounds : a.total-b.total; });
-    return '<section class="group"><div class="ghead"><div class="fabric">'+hl(name, term)+'</div><div class="gmeta">'+list.length+' 个色号</div></div>'+
-      '<div class="cols"><span>色号</span><span>颜色</span><span>D060(小时)</span><span>D070(小时)</span><span>总耗时(小时)</span><span>预计轮数</span>'+(calc ? '<span>每日产出(KG)</span>' : '')+'</div>'+
+    return '<section class="group"><div class="ghead"><div class="fabric">'+hl(name, term)+'</div><div class="gmeta">'+list.length+' 个色号'+(calc && hasCf ? (cfOf(name) ? ' · <em>系数 '+cfOf(name)+'</em>' : ' · 无换算系数') : '')+'</div></div>'+
+      '<div class="cols"><span>色号</span><span>颜色</span><span>D060(小时)</span><span>D070(小时)</span><span>总耗时(小时)</span><span>预计轮数</span>'+(calc ? '<span>每日产出(KG)</span>'+(hasCf ? '<span>每日产出(M)</span>' : '') : '')+'</div>'+
       list.map(rowHtml).join("")+'</section>';
   }
 
@@ -226,6 +250,7 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;l
     calc = (t && l) ? {t:t, l:l} : null;
     resetBtn.classList.toggle("on", !!(tubesEl.value || loadEl.value));
     out.classList.toggle("calc", !!calc);
+    out.classList.toggle("cfm", !!calc && hasCf);
     if(calc) pnote.innerHTML = "每轮产出 <b>"+kg(calc.t*calc.l)+" KG</b> × 预计轮数 = 每日产出";
     else if(tubesEl.value.trim() && !t || loadEl.value.trim() && !l) pnote.textContent = "请输入大于 0 的数字";
     else if(t) pnote.textContent = "再填写负载，即可显示每日产出";
@@ -289,9 +314,12 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;l
   }
   render();
 
+  var minN = Infinity;
+  rows.forEach(function(r){ [r.n060, r.n070].forEach(function(n){ if(n != null && n < minN) minN = n; }); });
+  if(!isFinite(minN)) minN = "若干";
   document.getElementById("foot").innerHTML =
     "数据更新于 "+esc(D.updated || "—")+" · 共 "+names.length+" 个布号 / "+rows.length+" 条记录<br>"+
-    "耗时为中位数；仅含样本数 &gt; 4 的组合；预计轮数 = 24 ÷ 总耗时 − 0.1（保留1位小数，截断）<br>每日产出(KG) = 排产管数 × 负载(KG/管) × 预计轮数";
+    "耗时为中位数；每个数值至少基于 "+minN+" 个样本；预计轮数 = 24 ÷ 总耗时 − 0.1（保留1位小数，截断）<br>每日产出(KG) = 排产管数 × 负载(KG/管) × 预计轮数（四舍五入取整）<br>每日产出(M) = 每日产出(KG) × 换算系数（按布号前缀匹配，未配置系数的布号不显示）";
 })();
 </script>
 </body>
