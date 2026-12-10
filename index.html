@@ -223,6 +223,30 @@ body::after{background:
 @media (prefers-reduced-transparency:reduce){:root{--card:#fff}}
 @media (prefers-reduced-transparency:reduce) and (prefers-color-scheme:dark){:root{--card:#17211e}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== 酷炫层: 流动极光 / 旋转星环 / 流光边框 / 跟手光斑。删除本段及末尾 fx 脚本即可还原 ===== */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+@keyframes drift{from{transform:translate3d(-5%,-3%,0) scale(1.1)}to{transform:translate3d(5%,4%,0) scale(1.25)}}
+@keyframes flow{to{background-position:-200% 0}}
+body::before{animation:drift 12s ease-in-out infinite alternate}
+.brand img{background:linear-gradient(#fff,#fff) padding-box,
+  conic-gradient(from var(--ang),#14c99a,#e5fff6,#3d7bff,#ff9f43,#14c99a) border-box;
+  animation:spin 4s linear infinite;box-shadow:0 0 24px rgba(20,201,154,.55)}
+h1{background:linear-gradient(90deg,var(--text),#12a37f,#3d7bff,#e0852b,var(--text));background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+.field::before,.params::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--ang),transparent 0 20%,#14c99a,#3d7bff,transparent 50% 70%,#ff9f43,transparent 90%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:spin 5s linear infinite}
+.field:focus-within{box-shadow:var(--shadow),0 0 32px rgba(20,201,154,.55)}
+.params,.group{position:relative}
+.params::after,.group::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(80,230,190,.22),rgba(61,123,255,.10) 40%,transparent 70%)}
+.params.lit::after,.group.lit::after{opacity:1}
+.rounds b{background:linear-gradient(120deg,#0e8a6b,#2458d6);color:#fff;box-shadow:0 2px 12px rgba(36,88,214,.45)}
+.seg button.on,.chip:hover{box-shadow:var(--shadow),0 0 16px rgba(20,201,154,.45)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -456,6 +480,25 @@ body::after{background:
   document.getElementById("foot").innerHTML =
     "数据更新于 "+esc(D.updated || "—")+" · 共 "+names.length+" 个布号 / "+rows.length+" 条记录<br>"+
     "带 P80 标记的耗时取 P80（样本 10 缸及以上），其余取中位数；每个数值至少基于 "+minN+" 个样本；预计轮数 = 24 ÷ 总耗时 − 0.1（保留1位小数，截断）<br>日产成品(KG) = 排产管数 × 单管负载（落胚数，KG/管） × 预计轮数 × 0.9（默认10%损耗）（四舍五入取整）<br>日产成品(M) = 日产成品(KG) × 换算系数（按布号前缀匹配，未配置系数的布号不显示）";
+})();
+</script>
+<script>
+/* fx: 仅视觉效果, 不读写任何查询数据 */
+(function(){
+  var last;
+  function off(){ if(last){ last.classList.remove("lit"); last=null; } }
+  function move(e){
+    var c = e.target.closest && e.target.closest(".group,.params");
+    if(c!==last) off();
+    if(!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (e.clientX-r.left)+"px");
+    c.style.setProperty("--my", (e.clientY-r.top)+"px");
+    c.classList.add("lit"); last = c;
+  }
+  document.addEventListener("pointermove", move, {passive:true});
+  document.addEventListener("pointerdown", move, {passive:true});
+  ["pointerup","pointercancel"].forEach(function(t){ document.addEventListener(t,function(e){ if(e.pointerType!=="mouse") off(); }); });
 })();
 </script>
 </body>
