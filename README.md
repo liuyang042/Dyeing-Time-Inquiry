@@ -11,7 +11,7 @@
 
 ## 一、首次部署（约 5 分钟）
 1. 登录 GitHub，右上角 **+ → New repository**，名称如 `fabric-lookup`。
-2. 进入仓库，**Add file → Upload files**，上传 `index.html`、`data.js`、`cf.js`（`README.md` 可选），点 **Commit changes**。
+2. 进入仓库，**Add file → Upload files**，上传 `index.html`、`data.js`、`cf.js`、`icon.png`（`README.md` 可选），点 **Commit changes**。
 3. 仓库 **Settings → Pages → Build and deployment**：Source 选 **Deploy from a branch**，Branch 选 `main` / `(root)`，点 **Save**。
 4. 等 1～2 分钟，页面顶部会出现访问地址：`https://<你的用户名>.github.io/fabric-lookup/`。
 5. 手机上用 Safari 打开该地址，点 **分享 → 添加到主屏幕**，就像一个 App。

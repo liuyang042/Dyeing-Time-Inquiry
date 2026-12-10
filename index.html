@@ -6,11 +6,12 @@
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex,nofollow">
-<title>布号耗时查询</title>
+<title>布号耗时查询 - TOP TEXTILES</title>
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
 :root{
   --bg:#f5f5f7; --card:#fff; --text:#1d1d1f; --sub:#6e6e73; --faint:#aeaeb2;
-  --line:rgba(0,0,0,.08); --blue:#0071e3; --blue-soft:rgba(0,113,227,.10);
+  --line:rgba(0,0,0,.08); --blue:#0b3d91; --blue-soft:rgba(11,61,145,.09); --green:#006837; --green-soft:rgba(0,104,55,.11);
   --fill:rgba(120,120,128,.12); --mark:rgba(255,204,0,.38);
   --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
   --glass:rgba(245,245,247,.78);
@@ -18,7 +19,7 @@
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#000; --card:#1c1c1e; --text:#f5f5f7; --sub:#98989d; --faint:#636366;
-  --line:rgba(255,255,255,.10); --blue:#0a84ff; --blue-soft:rgba(10,132,255,.18);
+  --line:rgba(255,255,255,.10); --blue:#6f9dff; --blue-soft:rgba(111,157,255,.18); --green:#4cc88a; --green-soft:rgba(76,200,138,.18);
   --fill:rgba(120,120,128,.24); --mark:rgba(255,214,10,.30); --shadow:none;
   --glass:rgba(0,0,0,.72);}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -73,8 +74,7 @@ h1{margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em
 
 /* 结果卡片 */
 .group{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin:0 0 16px;overflow:hidden;
-  animation:rise .28s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
 .ghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:18px 20px 10px}
 .fabric{font-size:21px;font-weight:700;letter-spacing:-.01em;word-break:break-all}
 .gmeta{color:var(--sub);font-size:13px;white-space:nowrap}
@@ -94,7 +94,7 @@ mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 1px}
 .num .lbl{display:none}
 .num.na{color:var(--faint)}
 .total{font-weight:600}
-.tag{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:2px}
+.tag{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:2px}
 .num small.med{display:block}
 .outk{font-weight:700;color:var(--blue)}
 .outk b{font-size:18px;font-weight:700}
@@ -112,7 +112,7 @@ mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 1px}
 .chip{border:0;background:var(--card);color:var(--blue);font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer;box-shadow:var(--shadow)}
 .chip:active{transform:scale(.97)}
 .more{display:block;margin:4px auto 20px;border:0;background:var(--fill);color:var(--blue);font:inherit;font-size:15px;font-weight:600;padding:11px 22px;border-radius:999px;cursor:pointer}
-footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;line-height:1.7}
+footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 14px;line-height:1.7}
 
 /* 手机: 每个色号一张小卡片 */
 @media (max-width:720px){
@@ -137,20 +137,43 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;l
   .outk b{font-size:21px}
   .rounds b{min-width:0;padding:2px 9px;font-size:14px}
 }
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:60px;height:60px;border-radius:14px;box-shadow:var(--shadow);flex:none}
+.co{color:var(--green);font-size:12px;font-weight:700;letter-spacing:.2em;margin-bottom:3px}
+.gmeta{margin-left:auto}
+.copy,#top{border:0;background:var(--blue-soft);color:var(--blue);font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.group{border-top:3px solid var(--blue)}
+#top{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);background:var(--card);box-shadow:0 4px 16px rgba(0,0,0,.2);padding:10px 16px}
+#top[hidden]{display:none}
+.author{border-top:1px solid var(--line);color:var(--sub);font-size:13px;text-align:center;padding:16px 8px 40px;line-height:1.9}
+.author a{color:var(--blue);text-decoration:none}
+.author span{display:inline-block;margin:0 8px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (max-width:720px){
+  h1{font-size:26px}
+  header{padding-top:calc(env(safe-area-inset-top) + 18px)}
+  .brand img{width:52px;height:52px}
+  .params{padding:12px 14px}
+  .phead{margin-bottom:8px}
+  .ghead{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>布号耗时查询</h1>
-    <p class="lead">输入布号，查看各色号的工序耗时与预计轮数</p>
+    <div class="brand">
+      <img src="data:image/png;base64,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" alt="TOP TEXTILES">
+      <div><div class="co">TOP TEXTILES</div><h1>布号耗时查询</h1></div>
+    </div>
+    <p class="lead">按布号、色号或颜色查询工序耗时与预计轮数</p>
   </header>
 </div>
 <div class="bar">
   <div class="field">
     <svg class="mag" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
     <input id="q" type="search" inputmode="latin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
-           placeholder="输入布号，如 OD0318（不分大小写）" aria-label="布号">
+           enterkeyhint="search" placeholder="布号 / 色号 / 颜色，如 OD0318" aria-label="布号、色号或颜色">
     <button id="clear" aria-label="清除"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="8" opacity=".35"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </div>
@@ -178,6 +201,8 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;l
   </div>
   <main id="out"></main>
   <footer id="foot"></footer>
+  <div class="author"><span>作者：刘洋</span><span>部门：CPO</span><span>邮件：<a href="mailto:liu-yang@top-textiles.vn">liu-yang@top-textiles.vn</a></span></div>
+  <button id="top" hidden>回到顶部</button>
 </div>
 
 <script src="data.js"></script>
@@ -233,8 +258,8 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;l
   function rowHtml(r){
     var med = r.mtotal != null && r.mtotal !== r.total ? '<small class="med">中位数 '+f1(r.mtotal)+'</small>' : "";
     return '<div class="row">'+
-      '<div class="shade">'+esc(r.shade)+'</div>'+
-      '<div class="color">'+esc(r.color)+'</div>'+
+      '<div class="shade">'+hl(r.shade, norm(q.value))+'</div>'+
+      '<div class="color">'+hl(r.color, norm(q.value))+'</div>'+
       num("D060(小时)", r.d060, tag(r.w060)+samples(r.n060))+
       num("D070(小时)", r.d070, tag(r.w070)+samples(r.n070))+
       num("总耗时(小时)", r.total, med, "total")+
@@ -242,10 +267,28 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;l
       (calc ? dayCells(r) : '')+
     '</div>';
   }
+  function norm(s){ return String(s).replace(/\s+/g,"").toLowerCase(); }
+  function listOf(name, term){   // 布号命中显示全部色号, 否则只显示命中的色号/颜色
+    if(norm(name).indexOf(term) >= 0) return fabrics[name].slice();
+    return fabrics[name].filter(function(r){ return norm(r.shade).indexOf(term) >= 0 || norm(r.color).indexOf(term) >= 0; });
+  }
+  function recent(){ try{ return JSON.parse(localStorage.getItem("fl_recent")) || []; }catch(e){ return []; } }
+  function copyText(name){
+    var lines = ["布号 "+name].concat(listOf(name, norm(q.value)).map(function(r){
+      var t = r.shade+" "+r.color+"：总耗时 "+f1(r.total)+" 小时，轮数 "+f1(r.rounds);
+      if(calc){
+        var d = whole(calc.t*calc.l*r.rounds), cf = cfOf(name);
+        t += "，日产 "+intFmt(d)+" KG" + (cf ? " / "+intFmt(whole(d*cf))+" M" : "");
+      }
+      return t;
+    }));
+    if(calc) lines.push("（排产 "+calc.t+" 管 × "+calc.l+" KG/管）");
+    return lines.join("\n");
+  }
   function groupHtml(name, term){
-    var list = fabrics[name].slice();
+    var list = listOf(name, term);
     if(sortKey !== "shade") list.sort(function(a,b){ return sortKey==="rounds" ? b.rounds-a.rounds : a.total-b.total; });
-    return '<section class="group"><div class="ghead"><div class="fabric">'+hl(name, term)+'</div><div class="gmeta">'+list.length+' 个色号'+(calc && hasCf ? (cfOf(name) ? ' · <em>系数 '+cfOf(name)+'</em>' : ' · 无换算系数') : '')+'</div></div>'+
+    return '<section class="group"><div class="ghead"><div class="fabric">'+hl(name, term)+'</div><div class="gmeta">'+list.length+' 个色号'+(calc && hasCf ? (cfOf(name) ? ' · <em>系数 '+cfOf(name)+'</em>' : ' · 无换算系数') : '')+'</div><button class="copy" data-copy="'+esc(name)+'">复制</button></div>'+
       '<div class="cols"><span>色号</span><span>颜色</span><span>D060(小时)</span><span>D070(小时)</span><span>总耗时(小时)</span><span>预计轮数</span>'+(calc ? '<span>每日产出(KG)</span>'+(hasCf ? '<span>每日产出(M)</span>' : '') : '')+'</div>'+
       list.map(rowHtml).join("")+'</section>';
   }
@@ -274,18 +317,18 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;l
     try{ history.replaceState(null,"", hp.length ? "#"+hp.join("&") : location.pathname+location.search); }catch(e){}
     if(!term){
       tools.hidden = true;
-      var tries = names.slice(0, 6).map(function(n){ return '<button class="chip" data-n="'+esc(n)+'">'+esc(n)+'</button>'; }).join("");
-      out.innerHTML = '<div class="empty"><div class="big">开始输入布号</div>支持模糊搜索，不分大小写，只输入一部分也可以'+
+      var last = recent(), tries = (last.length ? last : names.slice(0, 6)).map(function(n){ return '<button class="chip" data-n="'+esc(n)+'">'+esc(n)+'</button>'; }).join("");
+      out.innerHTML = '<div class="empty"><div class="big">开始查询</div>输入布号、色号或颜色的一部分即可'+(last.length ? "<br>最近搜索：" : "")+''+
         '<div class="chips">'+tries+'</div></div>';
       return;
     }
-    var hit = names.filter(function(n){ return n.toLowerCase().indexOf(term) >= 0; });
+    var hit = names.filter(function(n){ return listOf(n, term).length > 0; });
     if(!hit.length){
       tools.hidden = true;
-      out.innerHTML = '<div class="empty"><div class="big">没有找到“'+esc(q.value.trim())+'”</div>请检查布号，或少输入几位再试</div>';
+      out.innerHTML = '<div class="empty"><div class="big">没有找到“'+esc(q.value.trim())+'”</div>请检查输入，或少输入几位再试</div>';
       return;
     }
-    var colors = hit.reduce(function(s,n){ return s + fabrics[n].length; }, 0);
+    var colors = hit.reduce(function(s,n){ return s + listOf(n, term).length; }, 0);
     tools.hidden = false;
     countEl.textContent = "找到 "+hit.length+" 个布号 · "+colors+" 个色号";
     var html = hit.slice(0, shown).map(function(n){ return groupHtml(n, term); }).join("");
@@ -310,6 +353,28 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;l
     [].forEach.call(this.children, function(x){ x.classList.toggle("on", x === b); });
     render();
   });
+
+  q.addEventListener("change", function(){
+    var v = q.value.trim(); if(!v || !out.querySelector(".group")) return;
+    var list = [v].concat(recent().filter(function(x){ return x !== v; })).slice(0, 6);
+    try{ localStorage.setItem("fl_recent", JSON.stringify(list)); }catch(e){}
+  });
+  q.addEventListener("keydown", function(e){
+    if(e.key === "Enter") q.blur();
+    if(e.key === "Escape") clearBtn.click();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); q.focus(); q.select(); }
+  });
+  out.addEventListener("click", function(e){
+    var b = e.target.closest(".copy"); if(!b) return;
+    function done(msg){ b.textContent = msg; setTimeout(function(){ b.textContent = "复制"; }, 1500); }
+    if(!navigator.clipboard) return done("无法复制");
+    navigator.clipboard.writeText(copyText(b.dataset.copy)).then(function(){ done("已复制"); }, function(){ done("无法复制"); });
+  });
+  var topBtn = document.getElementById("top");
+  window.addEventListener("scroll", function(){ topBtn.hidden = window.scrollY < 600; }, {passive:true});
+  topBtn.addEventListener("click", function(){ window.scrollTo({top:0,behavior:"smooth"}); });
 
   var hp = new URLSearchParams(location.hash.slice(1));
   if(hp.has("q") || hp.has("t") || hp.has("l")){
