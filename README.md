@@ -1,6 +1,6 @@
 # 布号耗时查询
 
-输入布号（模糊、不分大小写），显示各色号的 D060/D070 中位数、总耗时、预计轮数。纯静态页面，无需服务器。
+输入布号（模糊、不分大小写），显示各色号的 D060/D070 耗时（样本 10 缸及以上取 P80，其余取中位数）、总耗时、预计轮数。纯静态页面，无需服务器。
 
 ## 文件说明
 | 文件 | 作用 | 更新数据时是否要动 |
@@ -11,7 +11,7 @@
 
 ## 一、首次部署（约 5 分钟）
 1. 登录 GitHub，右上角 **+ → New repository**，名称如 `fabric-lookup`。
-2. 进入仓库，**Add file → Upload files**，上传 `index.html`、`data.js`（`README.md` 可选），点 **Commit changes**。
+2. 进入仓库，**Add file → Upload files**，上传 `index.html`、`data.js`、`cf.js`（`README.md` 可选），点 **Commit changes**。
 3. 仓库 **Settings → Pages → Build and deployment**：Source 选 **Deploy from a branch**，Branch 选 `main` / `(root)`，点 **Save**。
 4. 等 1～2 分钟，页面顶部会出现访问地址：`https://<你的用户名>.github.io/fabric-lookup/`。
 5. 手机上用 Safari 打开该地址，点 **分享 → 添加到主屏幕**，就像一个 App。

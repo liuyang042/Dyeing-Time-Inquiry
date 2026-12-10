@@ -94,6 +94,8 @@ mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 1px}
 .num .lbl{display:none}
 .num.na{color:var(--faint)}
 .total{font-weight:600}
+.tag{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:2px}
+.num small.med{display:block}
 .outk{font-weight:700;color:var(--blue)}
 .outk b{font-size:18px;font-weight:700}
 .outm{font-weight:700;font-size:18px}
@@ -226,13 +228,16 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;l
                       : '<div class="num outm na" title="该布号未配置 KG→M 系数">—</div>';
     return h;
   }
+  function tag(way){ return way === "P80" ? '<i class="tag">P80</i>' : ""; }
+  function samples(n){ return n != null ? "<small>"+n+" 样本</small>" : ""; }
   function rowHtml(r){
+    var med = r.mtotal != null && r.mtotal !== r.total ? '<small class="med">中位数 '+f1(r.mtotal)+'</small>' : "";
     return '<div class="row">'+
       '<div class="shade">'+esc(r.shade)+'</div>'+
       '<div class="color">'+esc(r.color)+'</div>'+
-      num("D060(小时)", r.d060, r.n060 != null ? "<small>"+r.n060+" 样本</small>" : "")+
-      num("D070(小时)", r.d070, r.n070 != null ? "<small>"+r.n070+" 样本</small>" : "")+
-      num("总耗时(小时)", r.total, "", "total")+
+      num("D060(小时)", r.d060, tag(r.w060)+samples(r.n060))+
+      num("D070(小时)", r.d070, tag(r.w070)+samples(r.n070))+
+      num("总耗时(小时)", r.total, med, "total")+
       '<div class="num rounds"><span class="lbl">预计轮数</span><b>'+f1(r.rounds)+'</b></div>'+
       (calc ? dayCells(r) : '')+
     '</div>';
@@ -319,7 +324,7 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 36px;l
   if(!isFinite(minN)) minN = "若干";
   document.getElementById("foot").innerHTML =
     "数据更新于 "+esc(D.updated || "—")+" · 共 "+names.length+" 个布号 / "+rows.length+" 条记录<br>"+
-    "耗时为中位数；每个数值至少基于 "+minN+" 个样本；预计轮数 = 24 ÷ 总耗时 − 0.1（保留1位小数，截断）<br>每日产出(KG) = 排产管数 × 负载(KG/管) × 预计轮数（四舍五入取整）<br>每日产出(M) = 每日产出(KG) × 换算系数（按布号前缀匹配，未配置系数的布号不显示）";
+    "带 P80 标记的耗时取 P80（样本 10 缸及以上），其余取中位数；每个数值至少基于 "+minN+" 个样本；预计轮数 = 24 ÷ 总耗时 − 0.1（保留1位小数，截断）<br>每日产出(KG) = 排产管数 × 负载(KG/管) × 预计轮数（四舍五入取整）<br>每日产出(M) = 每日产出(KG) × 换算系数（按布号前缀匹配，未配置系数的布号不显示）";
 })();
 </script>
 </body>
