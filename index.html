@@ -95,7 +95,6 @@ mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 1px}
 .num.na{color:var(--faint)}
 .total{font-weight:600}
 .tag{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:2px}
-.num small.med{display:block}
 .outk{font-weight:700;color:var(--blue)}
 .outk b{font-size:18px;font-weight:700}
 .outm{font-weight:700;font-size:18px}
@@ -256,13 +255,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
   function tag(way){ return way === "P80" ? '<i class="tag">P80</i>' : ""; }
   function samples(n){ return n != null ? "<small>"+n+" 样本</small>" : ""; }
   function rowHtml(r){
-    var med = r.mtotal != null && r.mtotal !== r.total ? '<small class="med">中位数 '+f1(r.mtotal)+'</small>' : "";
     return '<div class="row">'+
       '<div class="shade">'+hl(r.shade, norm(q.value))+'</div>'+
       '<div class="color">'+hl(r.color, norm(q.value))+'</div>'+
       num("D060(小时)", r.d060, tag(r.w060)+samples(r.n060))+
       num("D070(小时)", r.d070, tag(r.w070)+samples(r.n070))+
-      num("总耗时(小时)", r.total, med, "total")+
+      num("总耗时(小时)", r.total, "", "total")+
       '<div class="num rounds"><span class="lbl">预计轮数</span><b>'+f1(r.rounds)+'</b></div>'+
       (calc ? dayCells(r) : '')+
     '</div>';
