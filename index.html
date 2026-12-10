@@ -179,13 +179,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 <div class="wrap">
   <section class="params" aria-label="排产参数">
     <div class="phead">
-      <div class="ptitle">排产参数<small>选填，填写后显示每日产出</small></div>
+      <div class="ptitle">排产参数<small>选填，填写后显示日产成品</small></div>
       <button class="reset" id="reset">清空</button>
     </div>
     <div class="pgrid">
       <div class="pf"><label for="tubes">排产管数</label>
         <div class="pbox"><input id="tubes" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="如 6"><span class="unit">管</span></div></div>
-      <div class="pf"><label for="load">负载</label>
+      <div class="pf"><label for="load">负载（落胚数）</label>
         <div class="pbox"><input id="load" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="如 225"><span class="unit">KG/管</span></div></div>
     </div>
     <div class="pnote" id="pnote"></div>
@@ -228,6 +228,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
   var resetBtn = document.getElementById("reset"), pnote = document.getElementById("pnote");
   function parseNum(v){ var n = parseFloat(String(v).replace(/,/g,"").trim()); return isFinite(n) && n > 0 ? n : null; }
   function kg(v){ return (Math.round(v*10)/10).toLocaleString("en-US",{maximumFractionDigits:1}); }
+  var YIELD = 0.9; // 默认 10% 损耗
   var calc = null; // {t, l} 两项都有效时启用
   // KG->M 系数: 布号以 clothNo 开头即匹配, 多个匹配取最长
   var CF = (window.CF_TABLE || []).map(function(x){ return {k:String(x.clothNo||"").trim().toUpperCase(), v:Number(x.cf)}; })
@@ -246,9 +247,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
     return '<div class="num '+(cls||"")+(na?" na":"")+'"><span class="lbl">'+label+'</span>'+f1(v)+(extra||"")+'</div>';
   }
   function dayCells(r){
-    var dayKg = whole(calc.t*calc.l*r.rounds), cf = hasCf ? cfOf(r.fabric) : null;
-    var h = '<div class="num outk'+(cf ? '' : ' solo')+'"><span class="lbl">每日产出(KG)</span><b>'+intFmt(dayKg)+'</b></div>';
-    if(hasCf) h += cf ? '<div class="num outm"><span class="lbl">每日产出(M)</span>'+intFmt(whole(dayKg*cf))+'</div>'
+    var dayKg = whole(calc.t*calc.l*r.rounds*YIELD), cf = hasCf ? cfOf(r.fabric) : null;
+    var h = '<div class="num outk'+(cf ? '' : ' solo')+'"><span class="lbl">日产成品(KG)</span><b>'+intFmt(dayKg)+'</b></div>';
+    if(hasCf) h += cf ? '<div class="num outm"><span class="lbl">日产成品(M)</span>'+intFmt(whole(dayKg*cf))+'</div>'
                       : '<div class="num outm na" title="该布号未配置 KG→M 系数">—</div>';
     return h;
   }
@@ -275,8 +276,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
     var lines = ["布号 "+name].concat(listOf(name, norm(q.value)).map(function(r){
       var t = r.shade+" "+r.color+"：总耗时 "+f1(r.total)+" 小时，轮数 "+f1(r.rounds);
       if(calc){
-        var d = whole(calc.t*calc.l*r.rounds), cf = cfOf(name);
-        t += "，日产 "+intFmt(d)+" KG" + (cf ? " / "+intFmt(whole(d*cf))+" M" : "");
+        var d = whole(calc.t*calc.l*r.rounds*YIELD), cf = cfOf(name);
+        t += "，日产成品 "+intFmt(d)+" KG" + (cf ? " / "+intFmt(whole(d*cf))+" M" : "");
       }
       return t;
     }));
@@ -287,7 +288,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
     var list = listOf(name, term);
     if(sortKey !== "shade") list.sort(function(a,b){ return sortKey==="rounds" ? b.rounds-a.rounds : a.total-b.total; });
     return '<section class="group"><div class="ghead"><div class="fabric">'+hl(name, term)+'</div><div class="gmeta">'+list.length+' 个色号'+(calc && hasCf ? (cfOf(name) ? ' · <em>系数 '+cfOf(name)+'</em>' : ' · 无换算系数') : '')+'</div><button class="copy" data-copy="'+esc(name)+'">复制</button></div>'+
-      '<div class="cols"><span>色号</span><span>颜色</span><span>D060(小时)</span><span>D070(小时)</span><span>总耗时(小时)</span><span>预计轮数</span>'+(calc ? '<span>每日产出(KG)</span>'+(hasCf ? '<span>每日产出(M)</span>' : '') : '')+'</div>'+
+      '<div class="cols"><span>色号</span><span>颜色</span><span>D060(小时)</span><span>D070(小时)</span><span>总耗时(小时)</span><span>预计轮数</span>'+(calc ? '<span>日产成品(KG)</span>'+(hasCf ? '<span>日产成品(M)</span>' : '') : '')+'</div>'+
       list.map(rowHtml).join("")+'</section>';
   }
 
@@ -297,10 +298,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
     resetBtn.classList.toggle("on", !!(tubesEl.value || loadEl.value));
     out.classList.toggle("calc", !!calc);
     out.classList.toggle("cfm", !!calc && hasCf);
-    if(calc) pnote.innerHTML = "每轮产出 <b>"+kg(calc.t*calc.l)+" KG</b> × 预计轮数 = 每日产出";
+    if(calc) pnote.innerHTML = "每轮落胚 <b>"+kg(calc.t*calc.l)+" KG</b> × 预计轮数 × 0.9 = 日产成品";
     else if(tubesEl.value.trim() && !t || loadEl.value.trim() && !l) pnote.textContent = "请输入大于 0 的数字";
-    else if(t) pnote.textContent = "再填写负载，即可显示每日产出";
-    else if(l) pnote.textContent = "再填写排产管数，即可显示每日产出";
+    else if(t) pnote.textContent = "再填写负载（落胚数），即可显示日产成品";
+    else if(l) pnote.textContent = "再填写排产管数，即可显示日产成品";
     else pnote.textContent = "";
     try{ localStorage.setItem("fl_params", JSON.stringify({t:tubesEl.value, l:loadEl.value})); }catch(e){}
   }
@@ -387,7 +388,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
   if(!isFinite(minN)) minN = "若干";
   document.getElementById("foot").innerHTML =
     "数据更新于 "+esc(D.updated || "—")+" · 共 "+names.length+" 个布号 / "+rows.length+" 条记录<br>"+
-    "带 P80 标记的耗时取 P80（样本 10 缸及以上），其余取中位数；每个数值至少基于 "+minN+" 个样本；预计轮数 = 24 ÷ 总耗时 − 0.1（保留1位小数，截断）<br>每日产出(KG) = 排产管数 × 负载(KG/管) × 预计轮数（四舍五入取整）<br>每日产出(M) = 每日产出(KG) × 换算系数（按布号前缀匹配，未配置系数的布号不显示）";
+    "带 P80 标记的耗时取 P80（样本 10 缸及以上），其余取中位数；每个数值至少基于 "+minN+" 个样本；预计轮数 = 24 ÷ 总耗时 − 0.1（保留1位小数，截断）<br>日产成品(KG) = 排产管数 × 负载（落胚数，KG/管） × 预计轮数 × 0.9（默认10%损耗）（四舍五入取整）<br>日产成品(M) = 日产成品(KG) × 换算系数（按布号前缀匹配，未配置系数的布号不显示）";
 })();
 </script>
 </body>
