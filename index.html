@@ -185,7 +185,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
     <div class="pgrid">
       <div class="pf"><label for="tubes">排产管数</label>
         <div class="pbox"><input id="tubes" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="如 6"><span class="unit">管</span></div></div>
-      <div class="pf"><label for="load">负载（落胚数）</label>
+      <div class="pf"><label for="load">单管负载（落胚数）</label>
         <div class="pbox"><input id="load" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="如 225"><span class="unit">KG/管</span></div></div>
     </div>
     <div class="pnote" id="pnote"></div>
@@ -300,7 +300,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
     out.classList.toggle("cfm", !!calc && hasCf);
     if(calc) pnote.innerHTML = "每轮落胚 <b>"+kg(calc.t*calc.l)+" KG</b> × 预计轮数 × 0.9 = 日产成品";
     else if(tubesEl.value.trim() && !t || loadEl.value.trim() && !l) pnote.textContent = "请输入大于 0 的数字";
-    else if(t) pnote.textContent = "再填写负载（落胚数），即可显示日产成品";
+    else if(t) pnote.textContent = "再填写单管负载（落胚数），即可显示日产成品";
     else if(l) pnote.textContent = "再填写排产管数，即可显示日产成品";
     else pnote.textContent = "";
     try{ localStorage.setItem("fl_params", JSON.stringify({t:tubesEl.value, l:loadEl.value})); }catch(e){}
@@ -388,7 +388,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
   if(!isFinite(minN)) minN = "若干";
   document.getElementById("foot").innerHTML =
     "数据更新于 "+esc(D.updated || "—")+" · 共 "+names.length+" 个布号 / "+rows.length+" 条记录<br>"+
-    "带 P80 标记的耗时取 P80（样本 10 缸及以上），其余取中位数；每个数值至少基于 "+minN+" 个样本；预计轮数 = 24 ÷ 总耗时 − 0.1（保留1位小数，截断）<br>日产成品(KG) = 排产管数 × 负载（落胚数，KG/管） × 预计轮数 × 0.9（默认10%损耗）（四舍五入取整）<br>日产成品(M) = 日产成品(KG) × 换算系数（按布号前缀匹配，未配置系数的布号不显示）";
+    "带 P80 标记的耗时取 P80（样本 10 缸及以上），其余取中位数；每个数值至少基于 "+minN+" 个样本；预计轮数 = 24 ÷ 总耗时 − 0.1（保留1位小数，截断）<br>日产成品(KG) = 排产管数 × 单管负载（落胚数，KG/管） × 预计轮数 × 0.9（默认10%损耗）（四舍五入取整）<br>日产成品(M) = 日产成品(KG) × 换算系数（按布号前缀匹配，未配置系数的布号不显示）";
 })();
 </script>
 </body>
