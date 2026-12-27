@@ -324,6 +324,20 @@ header{flex-wrap:nowrap;gap:10px;padding-top:calc(env(safe-area-inset-top) + 8px
 .xw{display:block;position:relative}.fg .xw input{padding-right:44px}
 .xb{position:absolute;right:6px;top:7px;width:32px;height:32px;border:0;border-radius:50%;background:var(--fill);color:var(--sub);font:20px/1 var(--font);cursor:pointer;padding:0}
 .xb[hidden]{display:none}.fg input[type=date]{padding-right:80px}.xb[data-f=pD]{right:42px}
+.col{display:grid;gap:14px;min-width:0}#pG[hidden]{display:none}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kpis span,.kpis i{display:block;font-size:12px;opacity:.75;font-style:normal}.kpis b{font-size:34px;line-height:1.25;font-variant-numeric:tabular-nums}
+.tl{display:flex;gap:3px;margin:14px 0}.tl div{flex:1;min-width:0;background:#F1E6D8;color:#063C85;border-radius:8px;padding:8px 10px}.tl div+div{background:#cdbfae}.tl div:last-child{background:#BB5799;color:#fff;flex:none}.tl span{display:block;font-size:11px}.tl b{font-size:13px}
+.np{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.np label{font-weight:700;margin-right:4px}
+.np input{width:90px;height:44px;text-align:center;font:700 20px var(--font);border:2px solid var(--pop);border-radius:12px;background:var(--fill);color:var(--text)}
+.np button[data-s="1"],.np button[data-s="-1"]{width:44px;height:44px;border:0;border-radius:12px;background:var(--deep);color:#fff;font-size:22px;cursor:pointer}
+.vd{margin:14px 0 8px;padding:12px 14px;border-radius:12px;background:var(--blue-soft);border-left:5px solid var(--blue);font-weight:700}.vd.bad{background:var(--green-soft);border-color:var(--pop);color:var(--green)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--sub)}.facts b{color:var(--text)}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.two h4{margin:14px 0 6px;font-size:14px}.scroll{max-height:300px;overflow:auto}
+#pG table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}#pG th{position:sticky;top:0;background:var(--card);color:var(--sub);font-weight:400}
+#pG td,#pG th{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line)}#pG td:first-child,#pG th:first-child{text-align:left}
+#pG tr[data-n]{cursor:pointer}#pG tr.on{background:var(--blue-soft);font-weight:700}
+@media(min-width:900px){#plan{grid-template-columns:340px minmax(0,1fr);align-items:start}.two{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px}}
+@media(max-width:720px){.kpis{gap:6px}.kpis b{font-size:23px}.tl{flex-direction:column}.tl div{flex:none!important;display:flex;justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -355,10 +369,11 @@ header{flex-wrap:nowrap;gap:10px;padding-top:calc(env(safe-area-inset-top) + 8px
     <div><label for="pU">单位</label><select id="pU"><option>KG</option><option>M</option></select></div>
     <div class="w" id="pM" role="alert" hidden></div>
     <div><label for="pW">单管负载（落胚数，KG/管）</label><input id="pW" type="number" min="0" inputmode="decimal" placeholder="如 225"></div>
-    <div><label for="pP">后整预计耗时（天）</label><input id="pP" type="number" min="0" step="0.5" value="3"></div>
+    <div><label for="pP">后整+QA预计耗时（天）</label><input id="pP" type="number" min="0" step="0.5" value="4"></div>
     <div class="w"><label for="pD">交货日期</label><input id="pD" type="date"><div class="ql" id="pK"><button data-d="7">7 天后</button><button data-d="14">14 天后</button><button data-d="21">21 天后</button><button data-d="30">30 天后</button></div></div>
    </div>
-   <div class="box res" id="pR" aria-live="polite"></div>
+   <div class="col"><div class="box res" id="pR" aria-live="polite"></div>
+    <div class="box" id="pG" hidden><div class="np"><label for="pN">计划安排管数</label><button type="button" data-s="-1">−</button><input id="pN" type="number" min="1" inputmode="numeric"><button type="button" data-s="1">+</button><button type="button" class="act" data-s="0">用最少管数</button></div><div id="pO"></div></div></div>
   </div>
   <section class="params" aria-label="排产参数">
     <div class="phead">
@@ -596,7 +611,7 @@ header{flex-wrap:nowrap;gap:10px;padding-top:calc(env(safe-area-inset-top) + 8px
 <script>
 (function(){
 var R=(window.FABRIC_DATA||{}).rows||[],$=function(i){return document.getElementById(i)},K="fl_plan",YIELD=0.9,DAY=864e5,text="";
-var ids=["pF","pC","pQ","pU","pW","pP","pD"],F={};R.forEach(function(r){(F[r.fabric]=F[r.fabric]||[]).push(r)});
+var ids=["pF","pC","pQ","pU","pW","pP","pD","pN"],F={};R.forEach(function(r){(F[r.fabric]=F[r.fabric]||[]).push(r)});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
 var NAMES=Object.keys(F).sort(),hits=[],at=0;
 function hide(){$("pS").hidden=true;$("pF").setAttribute("aria-expanded","false")}
@@ -615,28 +630,47 @@ function cf(n){var b=null;(window.CF_TABLE||[]).forEach(function(x){var k=String
 function today(){var d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
 function iso(t){return new Date(t).toISOString().slice(0,10)}
 function n2(v){return v.toLocaleString("en-US",{maximumFractionDigits:1})}
-function say(m){text="";$("pR").innerHTML='<div class="warn">'+m+'</div>'}
+function say(m){text="";$("pG").hidden=true;$("pR").innerHTML='<div class="warn">'+m+'</div>'}
+function md(t){var d=new Date(t);return (d.getUTCMonth()+1)+"月"+d.getUTCDate()+"日"}
+function span(a,b){return b<a?"—":a===b?md(a):md(a)+" – "+md(b)}
 function calc(){
  [].forEach.call(document.querySelectorAll?document.querySelectorAll(".xb"):[],function(b){b.hidden=!$(b.dataset.f).value});
- var s={};ids.forEach(function(i){s[i]=$(i).value});try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}
+ var s={};ids.forEach(function(i){s[i]=$(i).value});s.v=4;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}
  var n=fab(),r=n&&F[n][$("pC").value],q=+s.pQ,w=+s.pW,p=+s.pP;
  var c=n&&cf(n),noCf=!!n&&s.pU==="M"&&!c,m=$("pM");
  m.hidden=!noCf;m.textContent=noCf?"⚠ 布号 "+n+" 没有 CF 换算系数，不能按 M 计算，请改选 KG":"";
  if(noCf)return say(m.textContent);
  if(!r)return say(s.pF&&!n?"请从布号下拉列表中点选确认":"选择布号和颜色，即可计算需要的染机管数");
- if(!(q>0&&w>0&&s.pD&&s.pP!==""&&p>=0))return say("请填写待染成品数、单管负载、后整天数和交货日期");
+ if(!(q>0&&w>0&&s.pD&&s.pP!==""&&p>=0))return say("请填写待染成品数、单管负载、后整+QA天数和交货日期");
  if(!(r.rounds>0))return say("该色号的预计轮数为 0 或缺失，无法计算");
- var kg=(s.pU==="M"?q/c:q)/YIELD,now=today(),due=Date.parse(s.pD),days=Math.floor((due-now)/DAY-p);
- var need=Math.ceil(+(kg/w).toFixed(6)),each=Math.floor(+(Math.max(days,0)*r.rounds).toFixed(6));
- function finish(t){var d=Math.ceil(+(Math.ceil(need/t)/r.rounds).toFixed(6));return{d:d,date:iso(now+Math.ceil(d+p)*DAY)}}
- if(each<1){var f=finish(need);return say("来不及：扣除后整后可染 "+Math.max(days,0)+" 天，不够完成 1 缸。<br>即使开 "+need+" 管，最早交期约为 "+f.date)}
- var t=Math.ceil(need/each),end=iso(due-Math.ceil(p)*DAY),rows="";
- for(var i=Math.max(1,t-1);i<=t+2;i++){var x=finish(i),ok=x.date<=s.pD;rows+='<tr><td>'+(i===t?"▶ ":"")+i+' 管</td><td>'+x.d+' 天</td><td>'+x.date+'</td><td>'+(ok?"准时":"超期")+'</td></tr>'}
- text="布号 "+n+" "+r.shade+" "+r.color+"\n成品 "+n2(q)+" "+s.pU+"，待染胚布 "+n2(kg)+" KG\n交期 "+s.pD+"（后整 "+p+" 天）\n需要染机 "+t+" 管（"+w+" KG/管，共 "+need+" 缸），染色须在 "+end+" 前完成";
- $("pR").innerHTML='<div class="sum"><div><div>准时交货最少需要</div><div class="big">'+t+'<small>管</small></div><dl><dt>成品数</dt><dd>'+n2(q)+' '+s.pU+(s.pU==="M"?"（CF "+c+"）":"")+'</dd><dt>待染胚布（含 10% 损耗）</dt><dd>'+n2(kg)+' KG</dd><dt>总缸次（管×轮）</dt><dd>'+need+'</dd><dt>可染色天数</dt><dd>'+days+' 天</dd><dt>单管每天轮数 / 期内缸次</dt><dd>'+r.rounds+' / '+each+'</dd><dt>染色最晚完成</dt><dd>'+end+'</dd></dl></div><div><table><tr><th>管数</th><th>染色</th><th>预计交货</th><th>结果</th></tr>'+rows+'</table><button class="act" id="pY">复制结果</button></div></div>';
+ var kg=(s.pU==="M"?q/c:q)/YIELD,now=today(),due=Date.parse(s.pD),P=Math.ceil(p),days=Math.floor((due-now)/DAY-p);
+ var D=Math.max(days,0),need=Math.ceil(+(kg/w).toFixed(6)),each=Math.floor(+(D*r.rounds).toFixed(6));
+ var min=each>0?Math.ceil(need/each):0;
+ var own=Math.floor(+s.pN),N=own>0?own:(min||need);
+ function dd(t){return Math.ceil(+(Math.ceil(need/t)/r.rounds).toFixed(6))}
+ var d=dd(N),last=now+(d-1)*DAY,ship=now+(d+P)*DAY,late=Math.round((ship-due)/DAY);
+ function kpi(a,b,u){return'<div><span>'+a+'</span><b>'+b+'</b><i>'+u+'</i></div>'}
+ var dyeEnd=now+(days-1)*DAY;
+ $("pR").innerHTML='<div class="kpis">'+kpi("最少需要",min||"来不及",min?"管":"")+kpi("按期每天至少落胚",D?n2(kg/D):"—","KG / 天")+kpi("待染胚布（含10%损耗）",n2(kg),"KG，共 "+need+" 缸")+'</div>'+
+  (D?'<div class="tl"><div style="flex:'+Math.max(D,2)+'"><span>染色 '+D+' 天</span><b>'+span(now,dyeEnd)+'</b></div><div style="flex:'+Math.max(P,2)+'"><span>后整+QA '+P+' 天</span><b>'+span(dyeEnd+DAY,dyeEnd+P*DAY)+'</b></div><div><span>交货</span><b>'+md(due)+'</b></div></div>'
+    :'<p class="warn">扣除后整+QA后已没有染色时间，请调整交货日期。下面按计划管数正推最早交期。</p>')+
+  '<button class="act" id="pY">复制计划</button>';
+ $("pG").hidden=false;$("pN").placeholder=min||need;
+ var days_="",cum=0,prev=0;
+ for(var k=1;k<=Math.min(d,200);k++){
+  var b=Math.min(need,N*Math.floor(+(k*r.rounds).toFixed(6))),now_=Math.min(kg,b*w);
+  days_+='<tr><td>'+md(now+(k-1)*DAY)+'</td><td>'+(b-prev)+'</td><td>'+n2(now_-cum)+'</td><td>'+n2(now_)+'</td><td>'+Math.round(now_/kg*100)+'%</td></tr>';cum=now_;prev=b}
+ var cmp="",base=min||N;
+ for(var t=Math.max(1,base-2);t<=base+3;t++){var x=dd(t),sh=now+(x+P)*DAY;cmp+='<tr data-n="'+t+'"'+(t===N?' class="on"':'')+'><td>'+t+' 管</td><td>'+x+' 天</td><td>'+md(sh)+'</td><td>'+(sh<=due?"准时":"超期")+'</td></tr>'}
+ var verdict=late>0?"超期 "+late+" 天":late<0?"提前 "+(-late)+" 天":"刚好准时";
+ $("pO").innerHTML='<div class="vd'+(late>0?" bad":"")+'">按 '+N+' 管：'+span(now,last)+' 染色（'+d+' 天），最早 '+md(ship)+' 可交货，'+verdict+'</div>'+
+  '<div class="facts"><span>满负荷每天落胚 <b>'+n2(N*w*r.rounds)+' KG</b></span><span>后整+QA <b>'+span(last+DAY,last+P*DAY)+'</b></span><span>最晚开染 <b>'+(due-(d+P)*DAY<now?"已错过":md(due-(d+P)*DAY))+'</b></span></div>'+
+  '<div class="two"><div><h4>逐日落胚计划</h4><div class="scroll"><table><tr><th>日期</th><th>缸</th><th>当日 KG</th><th>累计 KG</th><th>进度</th></tr>'+days_+'</table></div></div><div><h4>管数对比（点选采用）</h4><table><tr><th>管数</th><th>染色</th><th>可交货</th><th>结果</th></tr>'+cmp+'</table></div></div>';
+ text="布号 "+n+" "+r.shade+" "+r.color+"\n成品 "+n2(q)+" "+s.pU+"，胚布 "+n2(kg)+" KG，共 "+need+" 缸\n交期 "+md(due)+"，最少 "+(min||"—（来不及）")+" 管\n计划 "+N+" 管（"+w+" KG/管）：染色 "+span(now,last)+"，最早 "+md(ship)+" 交货，"+verdict;
 }
 var sv={};try{sv=JSON.parse(localStorage.getItem(K))||{};if(sv.pW===undefined)sv.pW=(JSON.parse(localStorage.getItem("fl_params"))||{}).l}catch(e){}
-["pF","pQ","pW","pP","pD"].forEach(function(i){if(sv[i])$(i).value=sv[i]});colors(sv.pC);$("pD").min=iso(today());
+if(sv.v!==4)delete sv.pP;
+["pF","pQ","pW","pP","pD","pN"].forEach(function(i){if(sv[i])$(i).value=sv[i]});colors(sv.pC);$("pD").min=iso(today());
 ids.forEach(function(i){$(i).addEventListener("input",function(){if(i==="pF")colors();calc()})});
 $("pF").addEventListener("focus",function(){this.select();suggest(!!fab())});
 $("pF").addEventListener("input",function(){suggest()});
@@ -664,7 +698,12 @@ try{mode(localStorage.getItem("fl_mode")||"")}catch(e){}
  b.onclick=function(){el.value="";el.dispatchEvent(new Event("input"));if(i!=="pD")el.focus()};
 });
 ["pQ","pW","pP"].forEach(function(i){$(i).addEventListener("focus",function(){this.select()})});
-$("pX").onclick=function(){["pF","pQ","pW","pD"].forEach(function(i){$(i).value=""});$("pP").value="3";$("pU").value="KG";hide();colors();calc()};
+$("pX").onclick=function(){["pF","pQ","pW","pD","pN"].forEach(function(i){$(i).value=""});$("pP").value="4";$("pU").value="KG";hide();colors();calc()};
+$("pG").onclick=function(e){
+ var v=e.target.dataset.s,row=e.target.closest("tr[data-n]");
+ if(v!==undefined)$("pN").value=v==="0"?"":Math.max(1,(+$("pN").value||+$("pN").placeholder)+ +v);
+ else if(row)$("pN").value=row.dataset.n;else return;
+ calc()};
 calc();
 })();
 </script>
