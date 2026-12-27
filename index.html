@@ -263,6 +263,10 @@ h1{background:none;animation:none;color:var(--blue)}
 .modes button.on{background:#F1E6D8;color:#063C85;box-shadow:inset 0 -3px 0 var(--pop)}
 .rev .bar,.rev .params,.rev #tools,.rev #out,.rev #foot{display:none!important}
 #pM{color:var(--green);font-weight:600;font-size:14px;background:var(--green-soft);border-radius:12px;padding:10px 12px}#pM[hidden]{display:none}
+#plan .fg .w{position:relative}
+#pS{position:absolute;left:0;right:0;top:100%;z-index:20;margin-top:4px;max-height:264px;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--blue);border-radius:14px;box-shadow:0 14px 32px rgba(6,60,133,.25);padding:4px}
+#pS[hidden]{display:none}#pS div{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+#pS div.on,#pS div[data-n]:hover{background:var(--blue-soft)}#pS small{color:var(--sub);font-weight:400}#pS mark{background:var(--green-soft);color:var(--green)}
 #plan{display:none;gap:16px;grid-template-columns:1fr 1fr;align-items:start;margin-bottom:20px}.rev #plan{display:grid}
 .box{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:18px;min-width:0}
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .w{grid-column:1/-1}
@@ -303,7 +307,7 @@ h1{background:none;animation:none;color:var(--blue)}
   <nav class="modes" id="modes"><button class="on" data-m="">按布号查产量</button><button data-m="rev">按交期算管数</button></nav>
   <div id="plan">
    <div class="box fg">
-    <div class="w"><label for="pF">布号（可输入部分字符筛选）</label><input id="pF" list="pL" autocomplete="off" placeholder="如 OD03458A"><datalist id="pL"></datalist></div>
+    <div class="w"><label for="pF">布号（可输入部分字符筛选）</label><input id="pF" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="输入任意几位，如 3458" role="combobox" aria-controls="pS" aria-expanded="false"><div id="pS" role="listbox" hidden></div></div>
     <div class="w"><label for="pC">色号与颜色</label><select id="pC"></select></div>
     <div><label for="pQ">待染成品数</label><input id="pQ" type="number" min="0" inputmode="decimal"></div>
     <div><label for="pU">单位</label><select id="pU"><option>KG</option><option>M</option></select></div>
@@ -552,7 +556,17 @@ h1{background:none;animation:none;color:var(--blue)}
 var R=(window.FABRIC_DATA||{}).rows||[],$=function(i){return document.getElementById(i)},K="fl_plan",YIELD=0.9,DAY=864e5,text="";
 var ids=["pF","pC","pQ","pU","pW","pP","pD"],F={};R.forEach(function(r){(F[r.fabric]=F[r.fabric]||[]).push(r)});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
-$("pL").innerHTML=Object.keys(F).sort().map(function(n){return'<option value="'+esc(n)+'">'}).join("");
+var NAMES=Object.keys(F).sort(),hits=[],at=0;
+function hide(){$("pS").hidden=true;$("pF").setAttribute("aria-expanded","false")}
+function mark(){[].forEach.call($("pS").children,function(e,i){e.classList.toggle("on",i===at);if(i===at&&e.scrollIntoView)e.scrollIntoView({block:"nearest"})})}
+function suggest(all){
+ var t=all?"":$("pF").value.replace(/\s+/g,"").toUpperCase();
+ hits=NAMES.filter(function(n){return n.toUpperCase().indexOf(t)>=0});at=0;
+ $("pS").innerHTML=hits.length?hits.map(function(n){var i=n.toUpperCase().indexOf(t);
+  return'<div role="option" data-n="'+esc(n)+'"><span>'+(t?esc(n.slice(0,i))+"<mark>"+esc(n.slice(i,i+t.length))+"</mark>"+esc(n.slice(i+t.length)):esc(n))+'</span><small>'+F[n].length+' 个色号</small></div>'}).join(""):'<div><small>没有匹配的布号，请少输入几位</small></div>';
+ $("pS").hidden=false;$("pS").scrollTop=0;$("pF").setAttribute("aria-expanded","true");mark();
+}
+function pick(n){$("pF").value=n;hide();colors();calc();$("pC").focus()}
 function fab(){var v=$("pF").value.trim().toUpperCase();return Object.keys(F).filter(function(n){return n.toUpperCase()===v})[0]}
 function colors(keep){var l=F[fab()]||[];$("pC").innerHTML=l.length?l.map(function(r,i){return'<option value="'+i+'">'+esc(r.shade+"  "+r.color)+'</option>'}).join(""):'<option value="">请先选择布号</option>';if(keep&&l[keep])$("pC").value=keep}
 function cf(n){var b=null;(window.CF_TABLE||[]).forEach(function(x){var k=String(x.clothNo).toUpperCase();if(n.toUpperCase().indexOf(k)===0&&(!b||k.length>b.clothNo.length))b=x});return b&&b.cf}
@@ -566,7 +580,7 @@ function calc(){
  var c=n&&cf(n),noCf=!!n&&s.pU==="M"&&!c,m=$("pM");
  m.hidden=!noCf;m.textContent=noCf?"⚠ 布号 "+n+" 没有 CF 换算系数，不能按 M 计算，请改选 KG":"";
  if(noCf)return say(m.textContent);
- if(!r)return say("选择布号和颜色，即可计算需要的染机管数");
+ if(!r)return say(s.pF&&!n?"请从布号下拉列表中点选确认":"选择布号和颜色，即可计算需要的染机管数");
  if(!(q>0&&w>0&&s.pD&&s.pP!==""&&p>=0))return say("请填写待染成品数、单管负载、后整天数和交货日期");
  if(!(r.rounds>0))return say("该色号的预计轮数为 0 或缺失，无法计算");
  var kg=(s.pU==="M"?q/c:q)/YIELD,now=today(),due=Date.parse(s.pD),days=Math.floor((due-now)/DAY-p);
@@ -581,7 +595,18 @@ function calc(){
 var sv={};try{sv=JSON.parse(localStorage.getItem(K))||{};if(!sv.pW)sv.pW=(JSON.parse(localStorage.getItem("fl_params"))||{}).l}catch(e){}
 ["pF","pQ","pW","pP","pD"].forEach(function(i){if(sv[i])$(i).value=sv[i]});colors(sv.pC);$("pD").min=iso(today());
 ids.forEach(function(i){$(i).addEventListener("input",function(){if(i==="pF")colors();calc()})});
-$("pF").addEventListener("focus",function(){this.select()});
+$("pF").addEventListener("focus",function(){this.select();suggest(!!fab())});
+$("pF").addEventListener("input",function(){suggest()});
+$("pF").addEventListener("click",function(){if($("pS").hidden)suggest(!!fab())});
+$("pF").addEventListener("blur",hide);
+$("pF").addEventListener("keydown",function(e){
+ if(e.key==="Escape")return hide();
+ if($("pS").hidden||!hits.length)return;
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();at=(at+(e.key==="ArrowDown"?1:hits.length-1))%hits.length;mark()}
+ else if(e.key==="Enter"){e.preventDefault();pick(hits[at])}
+});
+$("pS").onmousedown=function(e){e.preventDefault()};
+$("pS").onclick=function(e){var d=e.target.closest("[data-n]");if(d)pick(d.getAttribute("data-n"))};
 $("pK").onclick=function(e){if(e.target.dataset.d){$("pD").value=iso(today()+e.target.dataset.d*DAY);calc()}};
 $("pR").onclick=function(e){var b=e.target;if(b.id!=="pY")return;var p=navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject();p.then(function(){b.textContent="已复制"},function(){b.textContent="无法复制"})};
 function mode(m){document.body.classList.toggle("rev",m==="rev");[].forEach.call($("modes").children,function(b){b.classList.toggle("on",b.dataset.m===m)});try{localStorage.setItem("fl_mode",m)}catch(e){}}
