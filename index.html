@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e9f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F1E6D8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#050908" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex,nofollow">
 <title>布号耗时查询 - TOP TEXTILES</title>
@@ -248,6 +248,38 @@ h1{background:linear-gradient(90deg,var(--text),#12a37f,#3d7bff,#e0852b,var(--te
 .seg button.on,.chip:hover{box-shadow:var(--shadow),0 0 16px rgba(20,201,154,.45)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
+<style id="theme621">
+/* 配色 6:2:1 = 米白 : 蔚蓝 : 紫丁香 */
+:root{--bg:#F1E6D8;--card:#FFFBF6;--text:#132746;--sub:#5d6478;--faint:#9b98a0;--line:rgba(6,60,133,.13);
+--blue:#063C85;--deep:#063C85;--blue-soft:rgba(6,60,133,.09);--fill:rgba(6,60,133,.07);--pop:#BB5799;--green:#a4417f;--green-soft:rgba(187,87,153,.14);--shadow:0 8px 24px rgba(6,60,133,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#0c172b;--card:#14233f;--text:#F1E6D8;--sub:#b3ab9f;--faint:#77798a;--line:rgba(241,230,216,.13);
+--blue:#93b8ff;--blue-soft:rgba(147,184,255,.15);--fill:rgba(241,230,216,.09);--green:#e592c6}}
+body::before,body::after,.field::before,.params::before{display:none}
+h1{background:none;animation:none;color:var(--blue)}
+.brand img{animation:none;background:#fff;border:3px solid var(--pop);box-shadow:none}
+.rounds b{background:var(--deep)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:10px 0;padding:5px;border-radius:999px;background:var(--deep)}
+.modes button{border:0;border-radius:999px;padding:11px 6px;background:none;color:#F1E6D8;font:600 15px var(--font);cursor:pointer}
+.modes button.on{background:#F1E6D8;color:#063C85;box-shadow:inset 0 -3px 0 var(--pop)}
+.rev .bar,.rev .params,.rev #tools,.rev #out,.rev #foot{display:none!important}
+#pM{color:var(--green);font-weight:600;font-size:14px;background:var(--green-soft);border-radius:12px;padding:10px 12px}#pM[hidden]{display:none}
+#plan{display:none;gap:16px;grid-template-columns:1fr 1fr;align-items:start;margin-bottom:20px}.rev #plan{display:grid}
+.box{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:18px;min-width:0}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .w{grid-column:1/-1}
+.fg label{display:block;font-size:13px;color:var(--sub);margin-bottom:5px}
+.fg input,.fg select{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--fill);color:var(--text);font:600 17px var(--font);padding:0 12px;min-width:0}
+.fg :focus-visible{outline:2px solid var(--pop)}
+.ql{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.ql button,.act{border:0;border-radius:999px;background:var(--green-soft);color:var(--green);font:600 13px var(--font);padding:7px 12px;cursor:pointer}
+.res{background:var(--deep);color:#F1E6D8}
+.big{font-variant-numeric:tabular-nums}
+.res .big{font-size:72px;font-weight:800;line-height:1.1}.res .big small{font-size:20px;margin-left:8px}
+.res .big{border-bottom:5px solid var(--pop);display:inline-block;margin:4px 0 14px}
+.res dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0 0 14px;font-size:14px}.res dt{opacity:.72}.res dd{margin:0;text-align:right;font-weight:600}
+.res table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px}.res td,.res th{padding:7px 4px;border-top:1px solid rgba(241,230,216,.2);text-align:right}.res td:first-child,.res th:first-child{text-align:left}
+.res .act{background:#BB5799;color:#fff}.warn{font-size:17px;font-weight:600;line-height:1.7}
+@media(max-width:720px){#plan{grid-template-columns:1fr}.res .big{font-size:58px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -268,6 +300,20 @@ h1{background:linear-gradient(90deg,var(--text),#12a37f,#3d7bff,#e0852b,var(--te
   </div>
 </div>
 <div class="wrap">
+  <nav class="modes" id="modes"><button class="on" data-m="">按布号查产量</button><button data-m="rev">按交期算管数</button></nav>
+  <div id="plan">
+   <div class="box fg">
+    <div class="w"><label for="pF">布号（可输入部分字符筛选）</label><input id="pF" list="pL" autocomplete="off" placeholder="如 OD03458A"><datalist id="pL"></datalist></div>
+    <div class="w"><label for="pC">色号与颜色</label><select id="pC"></select></div>
+    <div><label for="pQ">待染成品数</label><input id="pQ" type="number" min="0" inputmode="decimal"></div>
+    <div><label for="pU">单位</label><select id="pU"><option>KG</option><option>M</option></select></div>
+    <div class="w" id="pM" role="alert" hidden></div>
+    <div><label for="pW">单管负载（落胚数，KG/管）</label><input id="pW" type="number" min="0" inputmode="decimal" placeholder="如 225"></div>
+    <div><label for="pP">后整预计耗时（天）</label><input id="pP" type="number" min="0" step="0.5" value="3"></div>
+    <div class="w"><label for="pD">交货日期</label><input id="pD" type="date"><div class="ql" id="pK"><button data-d="7">7 天后</button><button data-d="14">14 天后</button><button data-d="21">21 天后</button><button data-d="30">30 天后</button></div></div>
+   </div>
+   <div class="box res" id="pR" aria-live="polite"></div>
+  </div>
   <section class="params" aria-label="排产参数">
     <div class="phead">
       <div class="ptitle">排产参数<small>选填，填写后显示日产成品</small></div>
@@ -499,6 +545,49 @@ h1{background:linear-gradient(90deg,var(--text),#12a37f,#3d7bff,#e0852b,var(--te
   document.addEventListener("pointermove", move, {passive:true});
   document.addEventListener("pointerdown", move, {passive:true});
   ["pointerup","pointercancel"].forEach(function(t){ document.addEventListener(t,function(e){ if(e.pointerType!=="mouse") off(); }); });
+})();
+</script>
+<script>
+(function(){
+var R=(window.FABRIC_DATA||{}).rows||[],$=function(i){return document.getElementById(i)},K="fl_plan",YIELD=0.9,DAY=864e5,text="";
+var ids=["pF","pC","pQ","pU","pW","pP","pD"],F={};R.forEach(function(r){(F[r.fabric]=F[r.fabric]||[]).push(r)});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+$("pL").innerHTML=Object.keys(F).sort().map(function(n){return'<option value="'+esc(n)+'">'}).join("");
+function fab(){var v=$("pF").value.trim().toUpperCase();return Object.keys(F).filter(function(n){return n.toUpperCase()===v})[0]}
+function colors(keep){var l=F[fab()]||[];$("pC").innerHTML=l.length?l.map(function(r,i){return'<option value="'+i+'">'+esc(r.shade+"  "+r.color)+'</option>'}).join(""):'<option value="">请先选择布号</option>';if(keep&&l[keep])$("pC").value=keep}
+function cf(n){var b=null;(window.CF_TABLE||[]).forEach(function(x){var k=String(x.clothNo).toUpperCase();if(n.toUpperCase().indexOf(k)===0&&(!b||k.length>b.clothNo.length))b=x});return b&&b.cf}
+function today(){var d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
+function iso(t){return new Date(t).toISOString().slice(0,10)}
+function n2(v){return v.toLocaleString("en-US",{maximumFractionDigits:1})}
+function say(m){text="";$("pR").innerHTML='<div class="warn">'+m+'</div>'}
+function calc(){
+ var s={};ids.forEach(function(i){s[i]=$(i).value});try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}
+ var n=fab(),r=n&&F[n][$("pC").value],q=+s.pQ,w=+s.pW,p=+s.pP;
+ var c=n&&cf(n),noCf=!!n&&s.pU==="M"&&!c,m=$("pM");
+ m.hidden=!noCf;m.textContent=noCf?"⚠ 布号 "+n+" 没有 CF 换算系数，不能按 M 计算，请改选 KG":"";
+ if(noCf)return say(m.textContent);
+ if(!r)return say("选择布号和颜色，即可计算需要的染机管数");
+ if(!(q>0&&w>0&&s.pD&&s.pP!==""&&p>=0))return say("请填写待染成品数、单管负载、后整天数和交货日期");
+ if(!(r.rounds>0))return say("该色号的预计轮数为 0 或缺失，无法计算");
+ var kg=(s.pU==="M"?q/c:q)/YIELD,now=today(),due=Date.parse(s.pD),days=Math.floor((due-now)/DAY-p);
+ var need=Math.ceil(+(kg/w).toFixed(6)),each=Math.floor(+(Math.max(days,0)*r.rounds).toFixed(6));
+ function finish(t){var d=Math.ceil(+(Math.ceil(need/t)/r.rounds).toFixed(6));return{d:d,date:iso(now+Math.ceil(d+p)*DAY)}}
+ if(each<1){var f=finish(need);return say("来不及：扣除后整后可染 "+Math.max(days,0)+" 天，不够完成 1 缸。<br>即使开 "+need+" 管，最早交期约为 "+f.date)}
+ var t=Math.ceil(need/each),end=iso(due-Math.ceil(p)*DAY),rows="";
+ for(var i=Math.max(1,t-1);i<=t+2;i++){var x=finish(i),ok=x.date<=s.pD;rows+='<tr><td>'+(i===t?"▶ ":"")+i+' 管</td><td>'+x.d+' 天</td><td>'+x.date+'</td><td>'+(ok?"准时":"超期")+'</td></tr>'}
+ text="布号 "+n+" "+r.shade+" "+r.color+"\n成品 "+n2(q)+" "+s.pU+"，待染胚布 "+n2(kg)+" KG\n交期 "+s.pD+"（后整 "+p+" 天）\n需要染机 "+t+" 管（"+w+" KG/管，共 "+need+" 缸），染色须在 "+end+" 前完成";
+ $("pR").innerHTML='<div>准时交货最少需要</div><div class="big">'+t+'<small>管</small></div><dl><dt>成品数</dt><dd>'+n2(q)+' '+s.pU+(s.pU==="M"?"（CF "+c+"）":"")+'</dd><dt>待染胚布（含 10% 损耗）</dt><dd>'+n2(kg)+' KG</dd><dt>总缸次（管×轮）</dt><dd>'+need+'</dd><dt>可染色天数</dt><dd>'+days+' 天</dd><dt>单管每天轮数 / 期内缸次</dt><dd>'+r.rounds+' / '+each+'</dd><dt>染色最晚完成</dt><dd>'+end+'</dd></dl><table><tr><th>管数</th><th>染色</th><th>预计交货</th><th>结果</th></tr>'+rows+'</table><button class="act" id="pY">复制结果</button>';
+}
+var sv={};try{sv=JSON.parse(localStorage.getItem(K))||{};if(!sv.pW)sv.pW=(JSON.parse(localStorage.getItem("fl_params"))||{}).l}catch(e){}
+["pF","pQ","pW","pP","pD"].forEach(function(i){if(sv[i])$(i).value=sv[i]});colors(sv.pC);$("pD").min=iso(today());
+ids.forEach(function(i){$(i).addEventListener("input",function(){if(i==="pF")colors();calc()})});
+$("pF").addEventListener("focus",function(){this.select()});
+$("pK").onclick=function(e){if(e.target.dataset.d){$("pD").value=iso(today()+e.target.dataset.d*DAY);calc()}};
+$("pR").onclick=function(e){var b=e.target;if(b.id!=="pY")return;var p=navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject();p.then(function(){b.textContent="已复制"},function(){b.textContent="无法复制"})};
+function mode(m){document.body.classList.toggle("rev",m==="rev");[].forEach.call($("modes").children,function(b){b.classList.toggle("on",b.dataset.m===m)});try{localStorage.setItem("fl_mode",m)}catch(e){}}
+$("modes").onclick=function(e){if(e.target.dataset.m!=null){mode(e.target.dataset.m);calc()}};
+try{mode(localStorage.getItem("fl_mode")||"")}catch(e){}
+calc();
 })();
 </script>
 </body>
