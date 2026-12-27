@@ -659,13 +659,13 @@ function calc(){
  var days_="",cum=0,prev=0;
  for(var k=1;k<=Math.min(d,200);k++){
   var b=Math.min(need,N*Math.floor(+(k*r.rounds).toFixed(6))),now_=Math.min(kg,b*w);
-  days_+='<tr><td>'+md(now+(k-1)*DAY)+'</td><td>'+(b-prev)+'</td><td>'+n2(now_-cum)+'</td><td>'+n2(now_)+'</td><td>'+Math.round(now_/kg*100)+'%</td></tr>';cum=now_;prev=b}
+  days_+='<tr><td>'+md(now+(k-1)*DAY)+'</td><td>'+Math.min(N,b-prev)+'</td><td>'+Math.ceil((b-prev)/N)+(b-prev>N&&(b-prev)%N?'<small>（末轮'+(b-prev)%N+'管）</small>':'')+'</td><td>'+n2(now_-cum)+'</td><td>'+n2(now_)+'</td><td>'+Math.round(now_/kg*100)+'%</td></tr>';cum=now_;prev=b}
  var cmp="",base=min||N;
  for(var t=Math.max(1,base-2);t<=base+3;t++){var x=dd(t),sh=now+(x+P)*DAY;cmp+='<tr data-n="'+t+'"'+(t===N?' class="on"':'')+'><td>'+t+' 管</td><td>'+x+' 天</td><td>'+md(sh)+'</td><td>'+(sh<=due?"准时":"超期")+'</td></tr>'}
  var verdict=late>0?"超期 "+late+" 天":late<0?"提前 "+(-late)+" 天":"刚好准时";
  $("pO").innerHTML='<div class="vd'+(late>0?" bad":"")+'">按 '+N+' 管：'+span(now,last)+' 染色（'+d+' 天），最早 '+md(ship)+' 可交货，'+verdict+'</div>'+
   '<div class="facts"><span>满负荷每天落胚 <b>'+n2(N*w*r.rounds)+' KG</b></span><span>后整+QA <b>'+span(last+DAY,last+P*DAY)+'</b></span><span>最晚开染 <b>'+(due-(d+P)*DAY<now?"已错过":md(due-(d+P)*DAY))+'</b></span></div>'+
-  '<div class="two"><div><h4>逐日落胚计划</h4><div class="scroll"><table><tr><th>日期</th><th>管次</th><th>当日 KG</th><th>累计 KG</th><th>进度</th></tr>'+days_+'</table></div></div><div><h4>管数对比（点选采用）</h4><table><tr><th>管数</th><th>染色</th><th>可交货</th><th>结果</th></tr>'+cmp+'</table></div></div>';
+  '<div class="two"><div><h4>逐日落胚计划</h4><div class="scroll"><table><tr><th>日期</th><th>管数</th><th>轮数</th><th>当日 KG</th><th>累计 KG</th><th>进度</th></tr>'+days_+'</table></div></div><div><h4>管数对比（点选采用）</h4><table><tr><th>管数</th><th>染色</th><th>可交货</th><th>结果</th></tr>'+cmp+'</table></div></div>';
  text="布号 "+n+" "+r.shade+" "+r.color+"\n成品 "+n2(q)+" "+s.pU+"，胚布 "+n2(kg)+" KG，共 "+need+" 管次\n交期 "+md(due)+"，最少 "+(min||"—（来不及）")+" 管\n计划 "+N+" 管（"+w+" KG/管）：染色 "+span(now,last)+"，最早 "+md(ship)+" 交货，"+verdict;
 }
 var sv={};try{sv=JSON.parse(localStorage.getItem(K))||{};if(sv.pW===undefined)sv.pW=(JSON.parse(localStorage.getItem("fl_params"))||{}).l}catch(e){}
