@@ -651,7 +651,7 @@ function calc(){
  var d=dd(N),last=now+(d-1)*DAY,ship=now+(d+P)*DAY,late=Math.round((ship-due)/DAY);
  function kpi(a,b,u){return'<div><span>'+a+'</span><b>'+b+'</b><i>'+u+'</i></div>'}
  var dyeEnd=now+(days-1)*DAY;
- $("pR").innerHTML='<div class="kpis">'+kpi("最少需要",min||"来不及",min?"管":"")+kpi("按期每天至少落胚",D?n2(kg/D):"—","KG / 天")+kpi("待染胚布（含10%损耗）",n2(kg),"KG，共 "+need+" 缸")+'</div>'+
+ $("pR").innerHTML='<div class="kpis">'+kpi("最少需要",min||"来不及",min?"管":"")+kpi("按期每天至少落胚",D?n2(kg/D):"—","KG / 天")+kpi("待染胚布（含10%损耗）",n2(kg),"KG，共 "+need+" 管次")+'</div>'+
   (D?'<div class="tl"><div style="flex:'+Math.max(D,2)+'"><span>染色 '+D+' 天</span><b>'+span(now,dyeEnd)+'</b></div><div style="flex:'+Math.max(P,2)+'"><span>后整+QA '+P+' 天</span><b>'+span(dyeEnd+DAY,dyeEnd+P*DAY)+'</b></div><div><span>交货</span><b>'+md(due)+'</b></div></div>'
     :'<p class="warn">扣除后整+QA后已没有染色时间，请调整交货日期。下面按计划管数正推最早交期。</p>')+
   '<button class="act" id="pY">复制计划</button>';
@@ -665,8 +665,8 @@ function calc(){
  var verdict=late>0?"超期 "+late+" 天":late<0?"提前 "+(-late)+" 天":"刚好准时";
  $("pO").innerHTML='<div class="vd'+(late>0?" bad":"")+'">按 '+N+' 管：'+span(now,last)+' 染色（'+d+' 天），最早 '+md(ship)+' 可交货，'+verdict+'</div>'+
   '<div class="facts"><span>满负荷每天落胚 <b>'+n2(N*w*r.rounds)+' KG</b></span><span>后整+QA <b>'+span(last+DAY,last+P*DAY)+'</b></span><span>最晚开染 <b>'+(due-(d+P)*DAY<now?"已错过":md(due-(d+P)*DAY))+'</b></span></div>'+
-  '<div class="two"><div><h4>逐日落胚计划</h4><div class="scroll"><table><tr><th>日期</th><th>缸</th><th>当日 KG</th><th>累计 KG</th><th>进度</th></tr>'+days_+'</table></div></div><div><h4>管数对比（点选采用）</h4><table><tr><th>管数</th><th>染色</th><th>可交货</th><th>结果</th></tr>'+cmp+'</table></div></div>';
- text="布号 "+n+" "+r.shade+" "+r.color+"\n成品 "+n2(q)+" "+s.pU+"，胚布 "+n2(kg)+" KG，共 "+need+" 缸\n交期 "+md(due)+"，最少 "+(min||"—（来不及）")+" 管\n计划 "+N+" 管（"+w+" KG/管）：染色 "+span(now,last)+"，最早 "+md(ship)+" 交货，"+verdict;
+  '<div class="two"><div><h4>逐日落胚计划</h4><div class="scroll"><table><tr><th>日期</th><th>管次</th><th>当日 KG</th><th>累计 KG</th><th>进度</th></tr>'+days_+'</table></div></div><div><h4>管数对比（点选采用）</h4><table><tr><th>管数</th><th>染色</th><th>可交货</th><th>结果</th></tr>'+cmp+'</table></div></div>';
+ text="布号 "+n+" "+r.shade+" "+r.color+"\n成品 "+n2(q)+" "+s.pU+"，胚布 "+n2(kg)+" KG，共 "+need+" 管次\n交期 "+md(due)+"，最少 "+(min||"—（来不及）")+" 管\n计划 "+N+" 管（"+w+" KG/管）：染色 "+span(now,last)+"，最早 "+md(ship)+" 交货，"+verdict;
 }
 var sv={};try{sv=JSON.parse(localStorage.getItem(K))||{};if(sv.pW===undefined)sv.pW=(JSON.parse(localStorage.getItem("fl_params"))||{}).l}catch(e){}
 if(sv.v!==4)delete sv.pP;
