@@ -678,7 +678,7 @@ function calc(){
  $("pO").innerHTML='<div class="vd'+(late>0||!full?" bad":"")+'">'+(full?span(now,last)+' 染色（'+d+' 天），最早 '+md(ship)+' 可交货，':"")+verdict+'</div>'+
   (full?'<div class="facts"><span>平均每天落胚 <b>'+n2(kg/d)+' KG</b></span><span>后整+QA <b>'+span(last+DAY,last+P*DAY)+'</b></span><span>最晚开染 <b>'+(due-(d+P)*DAY<now?"已错过":md(due-(d+P)*DAY))+'</b></span></div>':"")+
   '<div class="plh"><h4>逐日落胚计划</h4><small>轮数按该色号的耗时数据固定；管数可直接改数字单独调整，勾选多天可批量调整</small></div>'+
-  '<div class="bt"><span>已选 <b>'+nsel+'</b> 天，设为</span><input id="pB" type="number" min="0" inputmode="numeric" placeholder="如 2" value="'+esc(BV)+'" aria-label="批量管数"><span>管</span><button type="button" class="act" data-a="apply">应用</button><span class="sep"></span><button type="button" class="act" data-a="none">取消选择</button><button type="button" class="act" data-a="sun">选周日</button><button type="button" class="act" data-a="reset" title="清除所有单独调整，回到默认管数">恢复默认</button>'+(msg?'<span class="bh">'+esc(msg)+'</span>':'')+'</div>'+
+  '<div class="bt"><span>已选 <b>'+nsel+'</b> 天，设为</span><input id="pB" type="number" min="0" inputmode="numeric" placeholder="如 2" value="'+esc(BV)+'" aria-label="批量管数"><span>管</span><button type="button" class="act" data-a="apply">应用</button><span class="sep"></span><button type="button" class="act" data-a="none">取消选择</button><button type="button" class="act" data-a="reset" title="清除所有单独调整，回到默认管数">恢复默认</button>'+(msg?'<span class="bh">'+esc(msg)+'</span>':'')+'</div>'+
   '<div class="scroll"><table><tr><th><input type="checkbox" data-c="all"'+(allSel?" checked":"")+' aria-label="全选"></th><th>日期</th><th>管数</th><th>轮数/天</th><th>当日 KG</th><th>累计 KG</th><th>进度</th></tr>'+rows_+'</table></div>';
  var nb=$("pO").querySelector&&$("pO").querySelector(".scroll");if(nb)nb.scrollTop=top_;
  if(fk&&$("pO").querySelector){var f=$("pO").querySelector('[data-d="'+fk+'"]');if(f)f.focus()}
@@ -726,7 +726,6 @@ $("pG").onclick=function(e){
   else{var v=Math.floor(+BV);sel.forEach(function(k){OV.d[k]=v});SEL={}}
  }
  else if(x.a==="none")SEL={};
- else if(x.a==="sun")CUR.forEach(function(k){if(new Date(k).getUTCDay()===0)SEL[k]=true});
  else if(x.a==="reset"){OV.d={};SEL={}}
  else return;
  calc()};
