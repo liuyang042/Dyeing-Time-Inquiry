@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>计算函数测试</title>
+<style>body{font:14px/1.8 "Microsoft YaHei",sans-serif;padding:20px}.ok{color:#087a3e}.no{color:#c00;font-weight:700}</style></head>
+<body><h3>计算函数测试（改过 calc.js 后双击本页检查）</h3><h2 id="sum"></h2><ol id="list"></ol>
+<script src="calc.js"></script>
+<script>
+(function(){
+var C=FabricCalc, fail=0, total=0;
+function t(name,got,want){
+  total++; var ok=Object.is(got,want); if(!ok) fail++;
+  var li=document.createElement("li"); li.className=ok?"ok":"no";
+  li.textContent=(ok?"✔ ":"✘ ")+name+"：结果 "+got+(ok?"":"，应为 "+want); document.getElementById("list").appendChild(li);
+}
+t("小数逗号 225,5",C.parseNum("225,5"),225.5);
+t("千分位 5,000",C.parseNum("5,000"),5000);
+t("有歧义的 5.000 无效",C.parseNum("5.000"),NaN);
+t("非法输入 1.2.3 无效",C.parseNum("1.2.3"),NaN);
+t("成品系数 1.2 无效",C.validYield("1.2"),null);
+t("日产成品 6管×225×2.2×0.9",C.dailyOutput(6,225,2.2,0.9),2673);
+t("胚布 5000÷0.9",C.whole(C.greigeKg(5000,0.9)),5556);
+t("CF 取最长前缀",C.cfOf([{clothNo:"AB",cf:1},{clothNo:"ABCD",cf:2}],"abcd99"),2);
+var today=Date.UTC(2026,11,28);
+var R=C.plan({qtyKg:5000,load:225,rounds:2.2,qa:4,today:today,due:today+14*C.DAY,"yield":0.9});
+var last=R.rows[R.rows.length-1];
+t("最少管数",R.min,2);
+t("实排染色天数",R.dyeDays,6);
+t("含后整+QA的行数",R.rows.length,10);
+t("末行可走货 = 订单数",last.ship,5000);
+t("提前天数",R.late,-4);
+var Z=C.plan({qtyKg:900,load:100,rounds:2,qa:0,today:today,due:today+5*C.DAY,"yield":0.9});
+t("后整+QA 为 0 天时当天可走货",Z.rows[Z.rows.length-1].ship,900);
+document.getElementById("sum").textContent=fail?fail+" 项失败 / 共 "+total+" 项":"全部通过（"+total+" 项）";
+document.getElementById("sum").className=fail?"no":"ok";
+})();
+</script></body></html>
