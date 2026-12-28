@@ -268,7 +268,7 @@ h1{background:none;animation:none;color:var(--blue)}
 #pS[hidden]{display:none}#pS div{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:10px;cursor:pointer;font-weight:600}
 #pS div.on,#pS div[data-n]:hover{background:var(--blue-soft)}#pS small{color:var(--sub);font-weight:400}#pS mark{background:var(--green-soft);color:var(--green)}
 #plan{display:none;gap:16px;grid-template-columns:1fr 1fr;align-items:start;margin-bottom:20px}.rev #plan{display:grid}
-.box{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:18px;min-width:0}
+.box{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:16px;min-width:0}
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .w{grid-column:1/-1}
 .fg label{display:block;font-size:13px;color:var(--sub);margin-bottom:5px}
 .fg input,.fg select{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--fill);color:var(--text);font:600 17px var(--font);padding:0 12px;min-width:0}
@@ -299,7 +299,7 @@ footer{padding-bottom:40px}
  .phead{display:block;margin:0;align-self:center}.ptitle small{display:block;margin:2px 0}.reset{padding:0}
  .pnote{margin:0 0 13px}
  #plan{grid-template-columns:390px minmax(0,1fr);align-items:stretch}
- .res{padding:24px 28px}
+ .res{padding:20px 22px}
  .sum{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:32px;align-items:start}
  .res table{font-size:15px}.res td,.res th{padding:12px 6px}
 }
@@ -325,25 +325,29 @@ header{flex-wrap:nowrap;gap:10px;padding-top:calc(env(safe-area-inset-top) + 8px
 .xb{position:absolute;right:6px;top:7px;width:32px;height:32px;border:0;border-radius:50%;background:var(--fill);color:var(--sub);font:20px/1 var(--font);cursor:pointer;padding:0}
 .xb[hidden]{display:none}.fg input[type=date]{padding-right:80px}.xb[data-f=pD]{right:42px}
 .col{display:grid;gap:14px;min-width:0}#pG[hidden]{display:none}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kpis span,.kpis i{display:block;font-size:12px;opacity:.75;font-style:normal}.kpis b{font-size:34px;line-height:1.25;font-variant-numeric:tabular-nums}
-.tl{display:flex;gap:3px;margin:14px 0}.tl div{flex:1;min-width:0;background:#F1E6D8;color:#063C85;border-radius:8px;padding:8px 10px}.tl div+div{background:#cdbfae}.tl div:last-child{background:#BB5799;color:#fff;flex:none}.tl span{display:block;font-size:11px}.tl b{font-size:13px}
-.plh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:16px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpis span,.kpis i{display:block;font-size:12px;opacity:.75;font-style:normal}.kpis b{font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
+.tl{display:flex;gap:3px;margin:12px 0 10px}.tl div{flex:1;min-width:0;background:#F1E6D8;color:#063C85;border-radius:8px;padding:7px 10px}.tl div+div{background:#cdbfae}.tl div:last-child{background:#BB5799;color:#fff;flex:none}.tl span{display:block;font-size:11px}.tl b{font-size:13px;white-space:nowrap}
+.plh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:12px 0 6px}
 .plh h4{margin:0;font-size:14px}.plh small{color:var(--sub);font-size:12px}
-.vd{margin:14px 0 8px;padding:12px 14px;border-radius:12px;background:var(--blue-soft);border-left:5px solid var(--blue);font-weight:700}.vd.bad{background:var(--green-soft);border-color:var(--pop);color:var(--green)}
+.vd{margin:12px 0 6px;padding:10px 12px;border-radius:12px;background:var(--blue-soft);border-left:5px solid var(--blue);font-weight:700}.vd.bad{background:var(--green-soft);border-color:var(--pop);color:var(--green)}
 .facts{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--sub)}.facts b{color:var(--text)}
 .two{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.two h4{margin:14px 0 6px;font-size:14px}.scroll{max-height:300px;overflow:auto}
-#pG table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}#pG th{position:sticky;top:0;background:var(--card);color:var(--sub);font-weight:400}
-#pG td,#pG th{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line)}#pG td:first-child,#pG th:first-child{text-align:left}
+#pG table{width:100%;min-width:460px;border-collapse:collapse;table-layout:fixed;font-size:13px;font-variant-numeric:tabular-nums}
+#pG th{position:sticky;top:0;background:var(--card);color:var(--sub);font-weight:400;font-size:11.5px;line-height:1.3;white-space:nowrap}
+#pG td,#pG th{padding:6px 6px;text-align:right;border-bottom:1px solid var(--line)}
+#pG td:first-child,#pG th:first-child{text-align:left;padding:2px 0 2px 2px}
 #pG tr[data-n]{cursor:pointer}#pG tr.on{background:var(--blue-soft);font-weight:700}
 @media(min-width:900px){#plan{grid-template-columns:340px minmax(0,1fr);align-items:start}.two{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px}}
 @media(max-width:720px){.kpis{gap:6px}.kpis b{font-size:23px}.tl{flex-direction:column}.tl div{flex:none!important;display:flex;justify-content:space-between}}
 .bt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}
-.bt input,.st input{height:34px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--fill);color:var(--text);font:700 15px var(--font)}.bt input{width:64px}
-#pG .scroll{max-height:440px}#pG td.st{white-space:nowrap;text-align:center}.st input{width:56px;margin:0 3px}.st button{width:30px;height:34px;border:0;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-size:18px;cursor:pointer;padding:0}
+.bt input,.st input{height:32px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--fill);color:var(--text);font:700 15px var(--font)}.bt input{width:64px}
+#pG .scroll{max-height:420px}
+#pG td.st{white-space:nowrap;text-align:center;padding:4px 0}.st input{width:48px;height:30px;margin:0 2px;font-size:14px}.st button{width:27px;height:30px;border:0;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-size:17px;cursor:pointer;padding:0}
 .bt .act{padding:6px 10px;font-size:12px}.bh{color:var(--green);font-weight:600}.bt .sep{flex:1}
-#pG td small{display:block;font-size:10px;color:var(--sub)}#pG th small{display:block;font-size:10px;font-weight:400;color:var(--sub)}#pG input[type=checkbox]{width:18px;height:18px;accent-color:var(--pop)}
-#pG tr.ed td{background:var(--green-soft)}#pG th:nth-child(2),#pG td:nth-child(2){text-align:left}#pG th:nth-child(3){text-align:center}
-@media(max-width:720px){#pG th:last-child,#pG td:last-child{display:none}#pG td,#pG th{padding:6px 2px}.st input{width:46px}.st button{width:28px}}
+#pG td small{display:inline;font-size:10px;color:var(--sub);margin-left:3px}#pG th small{display:block;font-size:10px;font-weight:400;color:var(--sub)}#pG input[type=checkbox]{width:16px;height:16px;accent-color:var(--pop)}
+#pG tr.ed td{background:rgba(187,87,153,.06)}#pG tr.ed td:first-child{box-shadow:inset 2px 0 0 var(--pop)}
+#pG th:nth-child(2),#pG td:nth-child(2){text-align:left}#pG th:nth-child(3){text-align:center}
+@media(max-width:720px){#pG td,#pG th{padding:5px 3px}.st input{width:42px}.st button{width:25px}}
 </style>
 </head>
 <body>
@@ -374,8 +378,8 @@ header{flex-wrap:nowrap;gap:10px;padding-top:calc(env(safe-area-inset-top) + 8px
     <div><label for="pQ">待染成品数</label><input id="pQ" type="number" min="0" inputmode="decimal"></div>
     <div><label for="pU">单位</label><select id="pU"><option>KG</option><option>M</option></select></div>
     <div class="w" id="pM" role="alert" hidden></div>
-    <div><label for="pW">单管负载（落胚数，KG/管）</label><input id="pW" type="number" min="0" inputmode="decimal" placeholder="如 225"></div>
-    <div><label for="pP">后整+QA预计耗时（天）</label><input id="pP" type="number" min="0" step="0.5" value="4"></div>
+    <div><label for="pW">单管负载（KG/管）</label><input id="pW" type="number" min="0" inputmode="decimal" placeholder="如 225"></div>
+    <div><label for="pP">后整+QA（天）</label><input id="pP" type="number" min="0" step="0.5" value="4"></div>
     <div class="w"><label for="pD">交货日期</label><input id="pD" type="date"><div class="ql" id="pK"><button data-d="7">7 天后</button><button data-d="14">14 天后</button><button data-d="21">21 天后</button><button data-d="30">30 天后</button></div></div>
    </div>
    <div class="col"><div class="box res" id="pR" aria-live="polite"></div>
@@ -658,7 +662,7 @@ function calc(){
  function kpi(a,b,u){return'<div><span>'+a+'</span><b>'+b+'</b><i>'+u+'</i></div>'}
  var dyeEnd=now+(days-1)*DAY;
  $("pR").innerHTML='<div class="kpis">'+kpi("最少需要",min||"来不及",min?"管":"")+kpi("按期每天至少落胚",D?k0(kg/D):"—","KG / 天")+kpi("待染胚布（含10%损耗）",k0(kg),"KG，共 "+need+" 管次")+'</div>'+
-  (D?'<div class="tl"><div style="flex:'+Math.max(D,2)+'"><span>染色 '+D+' 天</span><b>'+span(now,dyeEnd)+'</b></div><div style="flex:'+Math.max(P,2)+'"><span>后整+QA '+P+' 天</span><b>'+span(dyeEnd+DAY,dyeEnd+P*DAY)+'</b></div><div><span>交货</span><b>'+md(due)+'</b></div></div>'
+  (D?'<div class="tl"><div><span>染色 '+D+' 天</span><b>'+span(now,dyeEnd)+'</b></div><div><span>后整+QA '+P+' 天</span><b>'+span(dyeEnd+DAY,dyeEnd+P*DAY)+'</b></div><div><span>交货</span><b>'+md(due)+'</b></div></div>'
     :'<p class="warn">扣除后整+QA后已没有染色时间，请调整交货日期。下面按计划管数正推最早交期。</p>')+
   '<button class="act" id="pY">复制计划</button>';
  $("pG").hidden=false;
@@ -681,7 +685,7 @@ function calc(){
   (full?'<div class="facts"><span>平均每天落胚 <b>'+k0(kg/d)+' KG</b></span><span>后整+QA <b>'+span(last+DAY,last+P*DAY)+'</b></span><span>最晚开染 <b>'+(due-(d+P)*DAY<now?"已错过":md(due-(d+P)*DAY))+'</b></span></div>':"")+
   '<div class="plh"><h4>逐日落胚计划</h4><small>轮数按数据固定，管数可单改或多选批量改；可走货 KG = '+(P)+' 天前已染完的量 × 0.9（扣损耗）</small></div>'+
   '<div class="bt"><span>已选 <b>'+nsel+'</b> 天，设为</span><input id="pB" type="number" min="0" inputmode="numeric" placeholder="如 2" value="'+esc(BV)+'" aria-label="批量管数"><span>管</span><button type="button" class="act" data-a="apply">应用</button><span class="sep"></span><button type="button" class="act" data-a="none">取消选择</button><button type="button" class="act" data-a="reset" title="清除所有单独调整，回到默认管数">恢复默认</button>'+(msg?'<span class="bh">'+esc(msg)+'</span>':'')+'</div>'+
-  '<div class="scroll"><table><tr><th><input type="checkbox" data-c="all"'+(allSel?" checked":"")+' aria-label="全选"></th><th>日期</th><th>管数</th><th>轮数</th><th>当日<small>KG</small></th><th>累计<small>KG</small></th><th title="已完成 '+(P)+' 天后整+QA、扣除损耗后的累计可走货成品 KG">可走货<small>KG</small></th><th>进度</th></tr>'+rows_+'</table></div>';
+  '<div class="scroll"><table><colgroup><col style="width:5%"><col style="width:21%"><col style="width:22%"><col style="width:8%"><col style="width:12%"><col style="width:11%"><col style="width:12%"><col style="width:9%"></colgroup><tr><th><input type="checkbox" data-c="all"'+(allSel?" checked":"")+' aria-label="全选"></th><th>日期</th><th>管数</th><th>轮数</th><th>当日<small>KG</small></th><th>累计<small>KG</small></th><th title="已完成 '+(P)+' 天后整+QA、扣除损耗后的累计可走货成品 KG">可走货<small>KG</small></th><th>进度</th></tr>'+rows_+'</table></div>';
  var nb=$("pO").querySelector&&$("pO").querySelector(".scroll");if(nb)nb.scrollTop=top_;
  if(fk&&$("pO").querySelector){var f=$("pO").querySelector('[data-d="'+fk+'"]');if(f)f.focus()}
  CUR=keys;try{localStorage.setItem("fl_ov",JSON.stringify(OV))}catch(e){}
