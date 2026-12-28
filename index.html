@@ -341,7 +341,7 @@ header{flex-wrap:nowrap;gap:10px;padding-top:calc(env(safe-area-inset-top) + 8px
 .bt input,.st input{height:34px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--fill);color:var(--text);font:700 15px var(--font)}.bt input{width:64px}
 #pG .scroll{max-height:440px}#pG td.st{white-space:nowrap;text-align:center}.st input{width:56px;margin:0 3px}.st button{width:30px;height:34px;border:0;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-size:18px;cursor:pointer;padding:0}
 .bt .act{padding:6px 10px;font-size:12px}.bh{color:var(--green);font-weight:600}.bt .sep{flex:1}
-#pG td small{display:block;font-size:10px;color:var(--sub)}#pG input[type=checkbox]{width:18px;height:18px;accent-color:var(--pop)}
+#pG td small{display:block;font-size:10px;color:var(--sub)}#pG th small{display:block;font-size:10px;font-weight:400;color:var(--sub)}#pG input[type=checkbox]{width:18px;height:18px;accent-color:var(--pop)}
 #pG tr.ed td{background:var(--green-soft)}#pG th:nth-child(2),#pG td:nth-child(2){text-align:left}#pG th:nth-child(3){text-align:center}
 @media(max-width:720px){#pG th:last-child,#pG td:last-child{display:none}#pG td,#pG th{padding:6px 2px}.st input{width:46px}.st button{width:28px}}
 </style>
@@ -663,13 +663,14 @@ function calc(){
   '<button class="act" id="pY">复制计划</button>';
  $("pG").hidden=false;
  var sig=n+"|"+r.shade;if(OV.sig!==sig)OV={sig:sig,d:{}},SEL={};
- var rows_="",list="",done=0,cum=0,d=0,keys=[],allSel=true;
+ var rows_="",list="",done=0,cum=0,d=0,keys=[],cums=[0],allSel=true;
  for(var k=1;k<=200&&done<need;k++){
   var day=now+(k-1)*DAY,key=iso(day),T=key in OV.d?OV.d[key]:N,cap=T*r.rounds;
   var b=Math.min(need-done,cap);done+=b;var tot=Math.min(kg,done*w),get=tot-cum;cum=tot;d=k;keys.push(key);if(!SEL[key])allSel=false;
-  var part=b<cap-1e-9;
-  rows_+='<tr'+(key in OV.d?' class="ed"':'')+'><td><input type="checkbox" data-c="'+key+'"'+(SEL[key]?" checked":"")+' aria-label="选择'+md(day)+'"></td><td>'+md(day)+'<small>周'+"日一二三四五六"[new Date(day).getUTCDay()]+'</small></td><td class="st"><button type="button" data-k="'+key+'" data-v="'+Math.max(0,T-1)+'">−</button><input type="number" min="0" inputmode="numeric" data-d="'+key+'" value="'+T+'"><button type="button" data-k="'+key+'" data-v="'+(T+1)+'">+</button></td><td>'+n2(r.rounds)+'</td><td>'+k0(get)+(part?'<small>收尾</small>':'')+'</td><td>'+k0(cum)+'</td><td>'+Math.round(cum/kg*100)+'%</td></tr>';
-  list+="\n"+md(day)+" "+T+"管 "+n2(r.rounds)+"轮 "+k0(get)+"KG";
+  var part=b<cap-1e-9;cums.push(cum);
+  var skg=Math.round(YIELD*cums[Math.max(0,k-P)]);
+  rows_+='<tr'+(key in OV.d?' class="ed"':'')+'><td><input type="checkbox" data-c="'+key+'"'+(SEL[key]?" checked":"")+' aria-label="选择'+md(day)+'"></td><td>'+md(day)+'<small>周'+"日一二三四五六"[new Date(day).getUTCDay()]+'</small></td><td class="st"><button type="button" data-k="'+key+'" data-v="'+Math.max(0,T-1)+'">−</button><input type="number" min="0" inputmode="numeric" data-d="'+key+'" value="'+T+'"><button type="button" data-k="'+key+'" data-v="'+(T+1)+'">+</button></td><td>'+n2(r.rounds)+'</td><td>'+k0(get)+(part?'<small>收尾</small>':'')+'</td><td>'+k0(cum)+'</td><td>'+k0(skg)+'</td><td>'+Math.round(cum/kg*100)+'%</td></tr>';
+  list+="\n"+md(day)+" "+T+"管 "+n2(r.rounds)+"轮 "+k0(get)+"KG 可走货 "+k0(skg)+"KG";
  }
  var full=done>=need,last=now+(d-1)*DAY,ship=now+(d+P)*DAY,late=Math.round((ship-due)/DAY);
  var verdict=!full?"200 天内排不完，请增加管数":late>0?"超期 "+late+" 天":late<0?"提前 "+(-late)+" 天":"刚好准时";
@@ -678,9 +679,9 @@ function calc(){
  var msg=BMSG;BMSG="";
  $("pO").innerHTML='<div class="vd'+(late>0||!full?" bad":"")+'">'+(full?span(now,last)+' 染色（'+d+' 天），最早 '+md(ship)+' 可交货，':"")+verdict+'</div>'+
   (full?'<div class="facts"><span>平均每天落胚 <b>'+k0(kg/d)+' KG</b></span><span>后整+QA <b>'+span(last+DAY,last+P*DAY)+'</b></span><span>最晚开染 <b>'+(due-(d+P)*DAY<now?"已错过":md(due-(d+P)*DAY))+'</b></span></div>':"")+
-  '<div class="plh"><h4>逐日落胚计划</h4><small>轮数按该色号的耗时数据固定；管数可直接改数字单独调整，勾选多天可批量调整</small></div>'+
+  '<div class="plh"><h4>逐日落胚计划</h4><small>轮数按数据固定，管数可单改或多选批量改；可走货 KG = '+(P)+' 天前已染完的量 × 0.9（扣损耗）</small></div>'+
   '<div class="bt"><span>已选 <b>'+nsel+'</b> 天，设为</span><input id="pB" type="number" min="0" inputmode="numeric" placeholder="如 2" value="'+esc(BV)+'" aria-label="批量管数"><span>管</span><button type="button" class="act" data-a="apply">应用</button><span class="sep"></span><button type="button" class="act" data-a="none">取消选择</button><button type="button" class="act" data-a="reset" title="清除所有单独调整，回到默认管数">恢复默认</button>'+(msg?'<span class="bh">'+esc(msg)+'</span>':'')+'</div>'+
-  '<div class="scroll"><table><tr><th><input type="checkbox" data-c="all"'+(allSel?" checked":"")+' aria-label="全选"></th><th>日期</th><th>管数</th><th>轮数/天</th><th>当日 KG</th><th>累计 KG</th><th>进度</th></tr>'+rows_+'</table></div>';
+  '<div class="scroll"><table><tr><th><input type="checkbox" data-c="all"'+(allSel?" checked":"")+' aria-label="全选"></th><th>日期</th><th>管数</th><th>轮数</th><th>当日<small>KG</small></th><th>累计<small>KG</small></th><th title="已完成 '+(P)+' 天后整+QA、扣除损耗后的累计可走货成品 KG">可走货<small>KG</small></th><th>进度</th></tr>'+rows_+'</table></div>';
  var nb=$("pO").querySelector&&$("pO").querySelector(".scroll");if(nb)nb.scrollTop=top_;
  if(fk&&$("pO").querySelector){var f=$("pO").querySelector('[data-d="'+fk+'"]');if(f)f.focus()}
  CUR=keys;try{localStorage.setItem("fl_ov",JSON.stringify(OV))}catch(e){}
