@@ -622,7 +622,7 @@ header{flex-wrap:nowrap;gap:10px;padding-top:calc(env(safe-area-inset-top) + 8px
 </script>
 <script>
 (function(){
-var R=(window.FABRIC_DATA||{}).rows||[],$=function(i){return document.getElementById(i)},K="fl_plan",YIELD=0.9,DAY=864e5,text="";
+var R=(window.FABRIC_DATA||{}).rows||[],$=function(i){return document.getElementById(i)},K="fl_plan",LOSS=1.1,DAY=864e5,text="";
 var ids=["pF","pC","pQ","pU","pW","pP","pD"],F={};R.forEach(function(r){(F[r.fabric]=F[r.fabric]||[]).push(r)});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
 var NAMES=Object.keys(F).sort(),hits=[],at=0;
@@ -657,7 +657,7 @@ function calc(){
  if(!r)return say(s.pF&&!n?"请从布号下拉列表中点选确认":"选择布号和颜色，即可计算需要的染机管数");
  if(!(q>0&&w>0&&s.pD&&s.pP!==""&&p>=0))return say("请填写待染成品数、单管负载、后整+QA天数和交货日期");
  if(!(r.rounds>0))return say("该色号的预计轮数为 0 或缺失，无法计算");
- var kg=(s.pU==="M"?q/c:q)/YIELD,now=today(),due=Date.parse(s.pD),P=Math.ceil(p),days=Math.floor((due-now)/DAY-p);
+ var kg=(s.pU==="M"?q/c:q)*LOSS,now=today(),due=Date.parse(s.pD),P=Math.ceil(p),days=Math.floor((due-now)/DAY-p);
  var D=Math.max(days,0),need=Math.ceil(+(kg/w).toFixed(6)),each=+(D*r.rounds).toFixed(6);
  var min=each>0?Math.ceil(need/each):0;
  var N=min||need;
@@ -673,7 +673,7 @@ function calc(){
   var day=now+(k-1)*DAY,key=iso(day),T=key in OV.d?OV.d[key]:N,cap=T*r.rounds;
   var b=Math.min(need-done,cap);done+=b;var tot=Math.min(kg,done*w),get=tot-cum;cum=tot;d=k;keys.push(key);if(!SEL[key])allSel=false;
   var part=b<cap-1e-9;cums.push(cum);
-  var skg=Math.round(YIELD*cums[Math.max(0,k-P)]);
+  var skg=Math.round(cums[Math.max(0,k-P)]/LOSS);
   rows_+='<tr'+(key in OV.d?' class="ed"':'')+'><td><input type="checkbox" data-c="'+key+'"'+(SEL[key]?" checked":"")+' aria-label="选择'+md(day)+'"></td><td>'+md(day)+'<small>周'+"日一二三四五六"[new Date(day).getUTCDay()]+'</small></td><td class="st"><button type="button" data-k="'+key+'" data-v="'+Math.max(0,T-1)+'">−</button><input type="number" min="0" inputmode="numeric" data-d="'+key+'" value="'+T+'"><button type="button" data-k="'+key+'" data-v="'+(T+1)+'">+</button></td><td>'+n2(r.rounds)+'</td><td>'+k0(get)+(part?'<small>收尾</small>':'')+'</td><td>'+k0(cum)+'</td><td>'+k0(skg)+'</td><td>'+Math.round(cum/kg*100)+'%</td></tr>';
   list+="\n"+md(day)+" "+T+"管 "+n2(r.rounds)+"轮 "+k0(get)+"KG 可走货 "+k0(skg)+"KG";
  }
@@ -684,7 +684,7 @@ function calc(){
  var msg=BMSG;BMSG="";
  $("pO").innerHTML='<div class="vd'+(late>0||!full?" bad":"")+'">'+(full?span(now,last)+' 染色（'+d+' 天），最早 '+md(ship)+' 可交货，':"")+verdict+'</div>'+
   (full?'<div class="facts"><span>平均每天落胚 <b>'+k0(kg/d)+' KG</b></span><span>后整+QA <b>'+span(last+DAY,last+P*DAY)+'</b></span><span>最晚开染 <b>'+(due-(d+P)*DAY<now?"已错过":md(due-(d+P)*DAY))+'</b></span></div>':"")+
-  '<div class="plh"><h4>逐日落胚计划</h4><small>轮数按数据固定，管数可单改或多选批量改；可走货 KG = '+(P)+' 天前已染完的量 × 0.9（扣损耗）</small></div>'+
+  '<div class="plh"><h4>逐日落胚计划</h4><small>轮数按数据固定，管数可单改或多选批量改；可走货 KG = '+(P)+' 天前已染完的量 ÷ 1.1（含 10% 损耗）</small></div>'+
   '<div class="bt"><span>已选 <b>'+nsel+'</b> 天，设为</span><input id="pB" type="number" min="0" inputmode="numeric" placeholder="如 2" value="'+esc(BV)+'" aria-label="批量管数"><span>管</span><button type="button" class="act" data-a="apply">应用</button><span class="sep"></span><button type="button" class="act" data-a="none">取消选择</button><button type="button" class="act" data-a="reset" title="清除所有单独调整，回到默认管数">恢复默认</button>'+(msg?'<span class="bh">'+esc(msg)+'</span>':'')+'</div>'+
   '<div class="scroll"><table><colgroup><col style="width:5%"><col style="width:21%"><col style="width:22%"><col style="width:8%"><col style="width:12%"><col style="width:11%"><col style="width:12%"><col style="width:9%"></colgroup><tr><th><input type="checkbox" data-c="all"'+(allSel?" checked":"")+' aria-label="全选"></th><th>日期</th><th>管数</th><th>轮数</th><th>当日<small>KG</small></th><th>累计<small>KG</small></th><th title="已完成 '+(P)+' 天后整+QA、扣除损耗后的累计可走货成品 KG">可走货<small>KG</small></th><th>进度</th></tr>'+rows_+'</table></div>';
  var nb=$("pO").querySelector&&$("pO").querySelector(".scroll");if(nb)nb.scrollTop=top_;
