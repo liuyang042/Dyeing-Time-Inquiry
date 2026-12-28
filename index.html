@@ -636,6 +636,7 @@ function cf(n){var b=null;(window.CF_TABLE||[]).forEach(function(x){var k=String
 function today(){var d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
 function iso(t){return new Date(t).toISOString().slice(0,10)}
 function n2(v){return v.toLocaleString("en-US",{maximumFractionDigits:1})}
+function k0(v){return Math.round(v).toLocaleString("en-US")}
 function say(m){text="";$("pG").hidden=true;$("pR").innerHTML='<div class="warn">'+m+'</div>'}
 function md(t){var d=new Date(t);return (d.getUTCMonth()+1)+"月"+d.getUTCDate()+"日"}
 function span(a,b){return b<a?"—":a===b?md(a):md(a)+" – "+md(b)}
@@ -656,7 +657,7 @@ function calc(){
  var N=min||need;
  function kpi(a,b,u){return'<div><span>'+a+'</span><b>'+b+'</b><i>'+u+'</i></div>'}
  var dyeEnd=now+(days-1)*DAY;
- $("pR").innerHTML='<div class="kpis">'+kpi("最少需要",min||"来不及",min?"管":"")+kpi("按期每天至少落胚",D?n2(kg/D):"—","KG / 天")+kpi("待染胚布（含10%损耗）",n2(kg),"KG，共 "+need+" 管次")+'</div>'+
+ $("pR").innerHTML='<div class="kpis">'+kpi("最少需要",min||"来不及",min?"管":"")+kpi("按期每天至少落胚",D?k0(kg/D):"—","KG / 天")+kpi("待染胚布（含10%损耗）",k0(kg),"KG，共 "+need+" 管次")+'</div>'+
   (D?'<div class="tl"><div style="flex:'+Math.max(D,2)+'"><span>染色 '+D+' 天</span><b>'+span(now,dyeEnd)+'</b></div><div style="flex:'+Math.max(P,2)+'"><span>后整+QA '+P+' 天</span><b>'+span(dyeEnd+DAY,dyeEnd+P*DAY)+'</b></div><div><span>交货</span><b>'+md(due)+'</b></div></div>'
     :'<p class="warn">扣除后整+QA后已没有染色时间，请调整交货日期。下面按计划管数正推最早交期。</p>')+
   '<button class="act" id="pY">复制计划</button>';
@@ -667,8 +668,8 @@ function calc(){
   var day=now+(k-1)*DAY,key=iso(day),T=key in OV.d?OV.d[key]:N,cap=T*r.rounds;
   var b=Math.min(need-done,cap);done+=b;var tot=Math.min(kg,done*w),get=tot-cum;cum=tot;d=k;keys.push(key);if(!SEL[key])allSel=false;
   var part=b<cap-1e-9;
-  rows_+='<tr'+(key in OV.d?' class="ed"':'')+'><td><input type="checkbox" data-c="'+key+'"'+(SEL[key]?" checked":"")+' aria-label="选择'+md(day)+'"></td><td>'+md(day)+'<small>周'+"日一二三四五六"[new Date(day).getUTCDay()]+'</small></td><td class="st"><button type="button" data-k="'+key+'" data-v="'+Math.max(0,T-1)+'">−</button><input type="number" min="0" inputmode="numeric" data-d="'+key+'" value="'+T+'"><button type="button" data-k="'+key+'" data-v="'+(T+1)+'">+</button></td><td>'+n2(r.rounds)+'</td><td>'+n2(get)+(part?'<small>收尾</small>':'')+'</td><td>'+n2(cum)+'</td><td>'+Math.round(cum/kg*100)+'%</td></tr>';
-  list+="\n"+md(day)+" "+T+"管 "+n2(r.rounds)+"轮 "+n2(get)+"KG";
+  rows_+='<tr'+(key in OV.d?' class="ed"':'')+'><td><input type="checkbox" data-c="'+key+'"'+(SEL[key]?" checked":"")+' aria-label="选择'+md(day)+'"></td><td>'+md(day)+'<small>周'+"日一二三四五六"[new Date(day).getUTCDay()]+'</small></td><td class="st"><button type="button" data-k="'+key+'" data-v="'+Math.max(0,T-1)+'">−</button><input type="number" min="0" inputmode="numeric" data-d="'+key+'" value="'+T+'"><button type="button" data-k="'+key+'" data-v="'+(T+1)+'">+</button></td><td>'+n2(r.rounds)+'</td><td>'+k0(get)+(part?'<small>收尾</small>':'')+'</td><td>'+k0(cum)+'</td><td>'+Math.round(cum/kg*100)+'%</td></tr>';
+  list+="\n"+md(day)+" "+T+"管 "+n2(r.rounds)+"轮 "+k0(get)+"KG";
  }
  var full=done>=need,last=now+(d-1)*DAY,ship=now+(d+P)*DAY,late=Math.round((ship-due)/DAY);
  var verdict=!full?"200 天内排不完，请增加管数":late>0?"超期 "+late+" 天":late<0?"提前 "+(-late)+" 天":"刚好准时";
@@ -676,14 +677,14 @@ function calc(){
  var a=document.activeElement,fk=a&&a.getAttribute&&a.getAttribute("data-d");
  var msg=BMSG;BMSG="";
  $("pO").innerHTML='<div class="vd'+(late>0||!full?" bad":"")+'">'+(full?span(now,last)+' 染色（'+d+' 天），最早 '+md(ship)+' 可交货，':"")+verdict+'</div>'+
-  (full?'<div class="facts"><span>平均每天落胚 <b>'+n2(kg/d)+' KG</b></span><span>后整+QA <b>'+span(last+DAY,last+P*DAY)+'</b></span><span>最晚开染 <b>'+(due-(d+P)*DAY<now?"已错过":md(due-(d+P)*DAY))+'</b></span></div>':"")+
+  (full?'<div class="facts"><span>平均每天落胚 <b>'+k0(kg/d)+' KG</b></span><span>后整+QA <b>'+span(last+DAY,last+P*DAY)+'</b></span><span>最晚开染 <b>'+(due-(d+P)*DAY<now?"已错过":md(due-(d+P)*DAY))+'</b></span></div>':"")+
   '<div class="plh"><h4>逐日落胚计划</h4><small>轮数按该色号的耗时数据固定；管数可直接改数字单独调整，勾选多天可批量调整</small></div>'+
   '<div class="bt"><span>已选 <b>'+nsel+'</b> 天，设为</span><input id="pB" type="number" min="0" inputmode="numeric" placeholder="如 2" value="'+esc(BV)+'" aria-label="批量管数"><span>管</span><button type="button" class="act" data-a="apply">应用</button><span class="sep"></span><button type="button" class="act" data-a="none">取消选择</button><button type="button" class="act" data-a="reset" title="清除所有单独调整，回到默认管数">恢复默认</button>'+(msg?'<span class="bh">'+esc(msg)+'</span>':'')+'</div>'+
   '<div class="scroll"><table><tr><th><input type="checkbox" data-c="all"'+(allSel?" checked":"")+' aria-label="全选"></th><th>日期</th><th>管数</th><th>轮数/天</th><th>当日 KG</th><th>累计 KG</th><th>进度</th></tr>'+rows_+'</table></div>';
  var nb=$("pO").querySelector&&$("pO").querySelector(".scroll");if(nb)nb.scrollTop=top_;
  if(fk&&$("pO").querySelector){var f=$("pO").querySelector('[data-d="'+fk+'"]');if(f)f.focus()}
  CUR=keys;try{localStorage.setItem("fl_ov",JSON.stringify(OV))}catch(e){}
- text="布号 "+n+" "+r.shade+" "+r.color+"\n成品 "+n2(q)+" "+s.pU+"，胚布 "+n2(kg)+" KG（"+w+" KG/管）\n交期 "+md(due)+"："+(full?"染色 "+span(now,last)+"，最早 "+md(ship)+" 交货，":"")+verdict+list;
+ text="布号 "+n+" "+r.shade+" "+r.color+"\n成品 "+n2(q)+" "+s.pU+"，胚布 "+k0(kg)+" KG（"+w+" KG/管）\n交期 "+md(due)+"："+(full?"染色 "+span(now,last)+"，最早 "+md(ship)+" 交货，":"")+verdict+list;
 }
 var sv={};try{sv=JSON.parse(localStorage.getItem(K))||{};if(sv.pW===undefined)sv.pW=(JSON.parse(localStorage.getItem("fl_params"))||{}).l}catch(e){}
 if(sv.v!==4)delete sv.pP;
