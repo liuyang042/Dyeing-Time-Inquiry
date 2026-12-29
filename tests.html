@@ -24,9 +24,10 @@ var R=C.plan({qtyKg:5000,load:225,rounds:2.2,qa:4,today:today,due:today+14*C.DAY
 var last=R.rows[R.rows.length-1];
 t("最少管数",R.min,2);
 t("实排染色天数",R.dyeDays,6);
-t("含后整+QA与出货日的行数",R.rows.length,10);
+t("含后整+QA与出货日的行数",R.rows.length,11);
 t("末行可走货 = 订单数",last.ship,5000);
-t("提前天数",R.late,-5);
+t("提前天数",R.late,-4);
+t("收尾首日 = 已走货 + 余量÷4",R.rows[6].ship,2587);
 t("首批可走货 = 开染后第 4 天 (后整+QA 4天)",R.rows.filter(function(x){return x.ship>0;})[0].time,today+4*C.DAY);
 t("交货日 = 末行可走货日期",R.shipDate,last.time);
 var Z=C.plan({qtyKg:900,load:100,rounds:2,qa:0,today:today,due:today+5*C.DAY,"yield":0.9});
