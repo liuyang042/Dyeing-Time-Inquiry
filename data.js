@@ -116,12 +116,12 @@ window.FABRIC_DATA = {
 
     // ---- OD03458A (15) ----
     {"fabric": "OD03458A", "shade": "C01A790_66", "color": "白/TRẮNG", "d060": 8.6, "d070": 3.9, "w060": "中位数", "w070": "中位数", "mtotal": 12.5, "total": 12.5, "rounds": 1.8, "n060": 2, "n070": 2},
-    {"fabric": "OD03458A", "shade": "C119289_32", "color": "白 MAU TRANG", "d060": 10.1, "d070": null, "w060": "P80", "w070": null, "mtotal": 9.4, "total": 10.1, "rounds": 2.2, "n060": 64, "n070": null},
+    {"fabric": "OD03458A", "shade": "C119289_32", "color": "白 MAU TRANG", "d060": 10.1, "d070": null, "w060": "P80", "w070": null, "mtotal": 9.4, "total": 10.1, "rounds": 2.2, "n060": 65, "n070": null},
     {"fabric": "OD03458A", "shade": "P131315_14", "color": "黑/MÀU ĐEN", "d060": 8.3, "d070": 10, "w060": "中位数", "w070": "中位数", "mtotal": 18.3, "total": 18.3, "rounds": 1.2, "n060": 1, "n070": 1},
     {"fabric": "OD03458A", "shade": "P141994_24", "color": "深灰 MÀU XÁM", "d060": 10.7, "d070": 10.8, "w060": "P80", "w070": "P80", "mtotal": 20.5, "total": 21.5, "rounds": 1, "n060": 21, "n070": 22},
     {"fabric": "OD03458A", "shade": "P147022_20", "color": "淺灰 MAU XAM", "d060": 9, "d070": 9.9, "w060": "P80", "w070": "P80", "mtotal": 18, "total": 18.9, "rounds": 1.1, "n060": 23, "n070": 22},
     {"fabric": "OD03458A", "shade": "P156585_04", "color": "深湖綠XANH LỤC HỒ SÂU", "d060": 9.6, "d070": 9.4, "w060": "中位数", "w070": "中位数", "mtotal": 19, "total": 19, "rounds": 1.1, "n060": 6, "n070": 4},
-    {"fabric": "OD03458A", "shade": "P160826_48", "color": "黑 MAU DEN", "d060": 11.6, "d070": 9.2, "w060": "P80", "w070": "P80", "mtotal": 19.4, "total": 20.8, "rounds": 1, "n060": 139, "n070": 122},
+    {"fabric": "OD03458A", "shade": "P160826_48", "color": "黑 MAU DEN", "d060": 11.6, "d070": 9.2, "w060": "P80", "w070": "P80", "mtotal": 19.4, "total": 20.8, "rounds": 1, "n060": 141, "n070": 123},
     {"fabric": "OD03458A", "shade": "P188711_08", "color": "夜藍XANH ĐÊM", "d060": 10.3, "d070": 9.9, "w060": "P80", "w070": "P80", "mtotal": 18.4, "total": 20.2, "rounds": 1, "n060": 15, "n070": 14},
     {"fabric": "OD03458A", "shade": "P194526_04", "color": "深啡 NÂU SẪM", "d060": 10.8, "d070": 9.9, "w060": "P80", "w070": "P80", "mtotal": 19.7, "total": 20.7, "rounds": 1, "n060": 11, "n070": 13},
     {"fabric": "OD03458A", "shade": "P196376_01", "color": "啡橙NÂU CAM", "d060": 9.8, "d070": 6.7, "w060": "中位数", "w070": "中位数", "mtotal": 16.5, "total": 16.5, "rounds": 1.3, "n060": 7, "n070": 5},
@@ -466,12 +466,12 @@ window.FABRIC_DATA = {
     {"fabric": "OJ08247A", "shade": "P198024_01", "color": "灰色的/GRAY", "d060": 6.4, "d070": 12, "w060": "P80", "w070": "P80", "mtotal": 17.4, "total": 18.4, "rounds": 1.2, "n060": 82, "n070": 51},
 
     // ---- OJ08248A (18) ----
-    {"fabric": "OJ08248A", "shade": "P172743_02", "color": "灰綠/GREEN", "d060": 13.4, "d070": null, "w060": "P80", "w070": null, "mtotal": 11.8, "total": 13.4, "rounds": 1.6, "n060": 17, "n070": null},
-    {"fabric": "OJ08248A", "shade": "P195883_01", "color": "米白/ TRẮNG GẠO", "d060": 8.7, "d070": null, "w060": "P80", "w070": null, "mtotal": 8.3, "total": 8.7, "rounds": 2.6, "n060": 26, "n070": null},
+    {"fabric": "OJ08248A", "shade": "P172743_02", "color": "灰綠/GREEN", "d060": 13.6, "d070": null, "w060": "P80", "w070": null, "mtotal": 11.8, "total": 13.6, "rounds": 1.6, "n060": 18, "n070": null},
+    {"fabric": "OJ08248A", "shade": "P195883_01", "color": "米白/ TRẮNG GẠO", "d060": 8.6, "d070": null, "w060": "P80", "w070": null, "mtotal": 8.3, "total": 8.6, "rounds": 2.6, "n060": 27, "n070": null},
     {"fabric": "OJ08248A", "shade": "P195883_02", "color": "米白/ TRẮNG GẠO", "d060": 8.4, "d070": null, "w060": "中位数", "w070": null, "mtotal": 8.4, "total": 8.4, "rounds": 2.7, "n060": 2, "n070": null},
     {"fabric": "OJ08248A", "shade": "P195883_03", "color": "米白/ TRẮNG GẠO", "d060": 8.3, "d070": null, "w060": "中位数", "w070": null, "mtotal": 8.3, "total": 8.3, "rounds": 2.7, "n060": 2, "n070": null},
     {"fabric": "OJ08248A", "shade": "P197722_01", "color": "蓝色的/BLUE", "d060": 12.3, "d070": null, "w060": "P80", "w070": null, "mtotal": 11.2, "total": 12.3, "rounds": 1.8, "n060": 28, "n070": null},
-    {"fabric": "OJ08248A", "shade": "P197723_01", "color": "黑色/BLACK", "d060": 15.4, "d070": null, "w060": "P80", "w070": null, "mtotal": 14, "total": 15.4, "rounds": 1.4, "n060": 177, "n070": null},
+    {"fabric": "OJ08248A", "shade": "P197723_01", "color": "黑色/BLACK", "d060": 15.5, "d070": null, "w060": "P80", "w070": null, "mtotal": 14, "total": 15.5, "rounds": 1.4, "n060": 178, "n070": null},
     {"fabric": "OJ08248A", "shade": "P198042_01", "color": "灰绿/BEIGE", "d060": 13.8, "d070": null, "w060": "P80", "w070": null, "mtotal": 13.1, "total": 13.8, "rounds": 1.6, "n060": 34, "n070": null},
     {"fabric": "OJ08248A", "shade": "P206382_01", "color": "深宝蓝/NAVY", "d060": 13.5, "d070": null, "w060": "P80", "w070": null, "mtotal": 12.6, "total": 13.5, "rounds": 1.6, "n060": 85, "n070": null},
     {"fabric": "OJ08248A", "shade": "P206384_01", "color": "深灰/DARK GRAY", "d060": 8.7, "d070": null, "w060": "中位数", "w070": null, "mtotal": 8.7, "total": 8.7, "rounds": 2.6, "n060": 1, "n070": null},
@@ -494,7 +494,7 @@ window.FABRIC_DATA = {
     {"fabric": "OJ08349A", "shade": "P172186_02", "color": "灰綠XÁM XANH", "d060": 13.4, "d070": null, "w060": "P80", "w070": null, "mtotal": 12, "total": 13.4, "rounds": 1.6, "n060": 17, "n070": null},
     {"fabric": "OJ08349A", "shade": "P172981_02", "color": "酒啡红/ DARK BROWN", "d060": 13.6, "d070": null, "w060": "P80", "w070": null, "mtotal": 12.5, "total": 13.6, "rounds": 1.6, "n060": 96, "n070": null},
     {"fabric": "OJ08349A", "shade": "P173026_01", "color": "杏黃杏黃MÀU VÀNG MƠ", "d060": 10.9, "d070": null, "w060": "P80", "w070": null, "mtotal": 10.7, "total": 10.9, "rounds": 2.1, "n060": 29, "n070": null},
-    {"fabric": "OJ08349A", "shade": "P186615_01", "color": "黑/MÀU ?EN", "d060": 15.1, "d070": null, "w060": "P80", "w070": null, "mtotal": 13.6, "total": 15.1, "rounds": 1.4, "n060": 703, "n070": null},
+    {"fabric": "OJ08349A", "shade": "P186615_01", "color": "黑/MÀU ?EN", "d060": 15.1, "d070": null, "w060": "P80", "w070": null, "mtotal": 13.6, "total": 15.1, "rounds": 1.4, "n060": 705, "n070": null},
     {"fabric": "OJ08349A", "shade": "P195916_01", "color": "宝蓝/BLUE", "d060": 13.9, "d070": null, "w060": "P80", "w070": null, "mtotal": 12.5, "total": 13.9, "rounds": 1.6, "n060": 96, "n070": null},
     {"fabric": "OJ08349A", "shade": "P200876_01", "color": "灰兰/BLUE", "d060": 11.7, "d070": null, "w060": "中位数", "w070": null, "mtotal": 11.7, "total": 11.7, "rounds": 1.9, "n060": 1, "n070": null},
     {"fabric": "OJ08349A", "shade": "P200879_01", "color": "深棕/BROWN", "d060": 11.3, "d070": null, "w060": "中位数", "w070": null, "mtotal": 11.3, "total": 11.3, "rounds": 2, "n060": 1, "n070": null},
@@ -813,7 +813,7 @@ window.FABRIC_DATA = {
     {"fabric": "TJ14658A", "shade": "P136277_76", "color": "浅驼MÀU LẠC ĐÀ NHẠT", "d060": 10.5, "d070": null, "w060": "中位数", "w070": null, "mtotal": 10.5, "total": 10.5, "rounds": 2.1, "n060": 8, "n070": null},
     {"fabric": "TJ14658A", "shade": "P171996_13", "color": "肉杏 MÀU MO", "d060": 10.4, "d070": null, "w060": "P80", "w070": null, "mtotal": 10.1, "total": 10.4, "rounds": 2.2, "n060": 13, "n070": null},
     {"fabric": "TJ14658A", "shade": "P171997_20", "color": "咖啡CÀ PHÊ", "d060": 16.3, "d070": null, "w060": "中位数", "w070": null, "mtotal": 16.3, "total": 16.3, "rounds": 1.3, "n060": 4, "n070": null},
-    {"fabric": "TJ14658A", "shade": "P181443_66", "color": "黑ĐEN", "d060": 12.9, "d070": null, "w060": "P80", "w070": null, "mtotal": 11.9, "total": 12.9, "rounds": 1.7, "n060": 14, "n070": null},
+    {"fabric": "TJ14658A", "shade": "P181443_66", "color": "黑ĐEN", "d060": 12.9, "d070": null, "w060": "P80", "w070": null, "mtotal": 11.7, "total": 12.9, "rounds": 1.7, "n060": 15, "n070": null},
     {"fabric": "TJ14658A", "shade": "P187290_23", "color": "寶藍 MÀU XANH HOÀNG GIA", "d060": 11.5, "d070": null, "w060": "中位数", "w070": null, "mtotal": 11.5, "total": 11.5, "rounds": 1.9, "n060": 2, "n070": null},
     {"fabric": "TJ14658A", "shade": "P192678_10", "color": "淺灰 MÀU XÁM NHẠT", "d060": 11.9, "d070": null, "w060": "中位数", "w070": null, "mtotal": 11.9, "total": 11.9, "rounds": 1.9, "n060": 2, "n070": null},
 
@@ -998,7 +998,7 @@ window.FABRIC_DATA = {
     {"fabric": "ZA03493A", "shade": "P207256_01", "color": "夜寶藍 XANH SAPPHIRE ĐẬM", "d060": 9.9, "d070": null, "w060": "中位数", "w070": null, "mtotal": 9.9, "total": 9.9, "rounds": 2.3, "n060": 3, "n070": null},
 
     // ---- ZA03494A (55) ----
-    {"fabric": "ZA03494A", "shade": "P194607_02", "color": "黑色 MAU DEN", "d060": 10, "d070": null, "w060": "P80", "w070": null, "mtotal": 9.4, "total": 10, "rounds": 2.3, "n060": 76, "n070": null},
+    {"fabric": "ZA03494A", "shade": "P194607_02", "color": "黑色 MAU DEN", "d060": 10, "d070": null, "w060": "P80", "w070": null, "mtotal": 9.4, "total": 10, "rounds": 2.3, "n060": 77, "n070": null},
     {"fabric": "ZA03494A", "shade": "P200659_03", "color": "米白 MAU TRANG", "d060": 8.6, "d070": null, "w060": "P80", "w070": null, "mtotal": 7.8, "total": 8.6, "rounds": 2.6, "n060": 76, "n070": null},
     {"fabric": "ZA03494A", "shade": "P200781_02", "color": "淡蓝 MAU XANH", "d060": 9, "d070": null, "w060": "P80", "w070": null, "mtotal": 8, "total": 9, "rounds": 2.5, "n060": 62, "n070": null},
     {"fabric": "ZA03494A", "shade": "P201848_01", "color": "淺黃 MAU VANG", "d060": 8.8, "d070": null, "w060": "P80", "w070": null, "mtotal": 8.2, "total": 8.8, "rounds": 2.6, "n060": 18, "n070": null},
@@ -1094,7 +1094,7 @@ window.FABRIC_DATA = {
     {"fabric": "ZB03461A", "shade": "P200264_01", "color": "灰綠 MAU XANH", "d060": 9.8, "d070": null, "w060": "中位数", "w070": null, "mtotal": 9.8, "total": 9.8, "rounds": 2.3, "n060": 9, "n070": null},
     {"fabric": "ZB03461A", "shade": "P208954_01", "color": "棕色 MÀU NÂU", "d060": 14.3, "d070": null, "w060": "P80", "w070": null, "mtotal": 13.8, "total": 14.3, "rounds": 1.5, "n060": 11, "n070": null},
     {"fabric": "ZB03461A", "shade": "P208956_01", "color": "藏蓝色 MÀU XANH", "d060": 10.3, "d070": null, "w060": "中位数", "w070": null, "mtotal": 10.3, "total": 10.3, "rounds": 2.2, "n060": 8, "n070": null},
-    {"fabric": "ZB03461A", "shade": "P209990_01", "color": "紫紅 ĐỎ THẪM", "d060": 9.5, "d070": null, "w060": "中位数", "w070": null, "mtotal": 9.5, "total": 9.5, "rounds": 2.4, "n060": 1, "n070": null},
+    {"fabric": "ZB03461A", "shade": "P209990_01", "color": "紫紅 ĐỎ THẪM", "d060": 12.5, "d070": null, "w060": "中位数", "w070": null, "mtotal": 12.5, "total": 12.5, "rounds": 1.8, "n060": 2, "n070": null},
     {"fabric": "ZB03461A", "shade": "P209991_01", "color": "卡其 MÀU KAKI", "d060": 11.2, "d070": null, "w060": "中位数", "w070": null, "mtotal": 11.2, "total": 11.2, "rounds": 2, "n060": 1, "n070": null},
     {"fabric": "ZB03461A", "shade": "P209993_01", "color": "深啡 NÂU ĐẬM", "d060": 11.8, "d070": null, "w060": "中位数", "w070": null, "mtotal": 11.8, "total": 11.8, "rounds": 1.9, "n060": 1, "n070": null},
     {"fabric": "ZB03461A", "shade": "P209994_01", "color": "暗绿 XANH LÁ CÂY ĐẬM", "d060": 10.6, "d070": null, "w060": "中位数", "w070": null, "mtotal": 10.6, "total": 10.6, "rounds": 2.1, "n060": 1, "n070": null},
@@ -1132,7 +1132,7 @@ window.FABRIC_DATA = {
 
     // ---- ZH00063A (6) ----
     {"fabric": "ZH00063A", "shade": "P193074_01", "color": "黑/MÀU ĐEN", "d060": 9, "d070": 8.2, "w060": "P80", "w070": "P80", "mtotal": 16.3, "total": 17.2, "rounds": 1.2, "n060": 398, "n070": 376},
-    {"fabric": "ZH00063A", "shade": "P193116_01", "color": "米 白/ TRẮNG", "d060": 10.2, "d070": null, "w060": "P80", "w070": null, "mtotal": 9.6, "total": 10.2, "rounds": 2.2, "n060": 47, "n070": null},
+    {"fabric": "ZH00063A", "shade": "P193116_01", "color": "米 白/ TRẮNG", "d060": 10.3, "d070": null, "w060": "P80", "w070": null, "mtotal": 9.6, "total": 10.3, "rounds": 2.2, "n060": 48, "n070": null},
     {"fabric": "ZH00063A", "shade": "P195679_01", "color": "深花灰/ XÁM ĐẬM", "d060": 14.2, "d070": null, "w060": "P80", "w070": null, "mtotal": 13.5, "total": 14.2, "rounds": 1.5, "n060": 158, "n070": null},
     {"fabric": "ZH00063A", "shade": "P195680_01", "color": "宝蓝/NAVY", "d060": 10.9, "d070": 7.5, "w060": "P80", "w070": "P80", "mtotal": 17.2, "total": 18.4, "rounds": 1.2, "n060": 30, "n070": 29},
     {"fabric": "ZH00063A", "shade": "P203199_01", "color": "深绿/DARK GREEN", "d060": 10.5, "d070": 7.6, "w060": "P80", "w070": "P80", "mtotal": 17.3, "total": 18.1, "rounds": 1.2, "n060": 30, "n070": 29},
@@ -1167,7 +1167,7 @@ window.FABRIC_DATA = {
     // ---- ZHP0041A (4) ----
     {"fabric": "ZHP0041A", "shade": "P164029_43", "color": "米白/TRANG GAO", "d060": 7.5, "d070": 7.2, "w060": "P80", "w070": "P80", "mtotal": 13.4, "total": 14.7, "rounds": 1.5, "n060": 26, "n070": 19},
     {"fabric": "ZHP0041A", "shade": "P172234_02", "color": "灰紅/ PINK", "d060": 7.1, "d070": 9, "w060": "P80", "w070": "P80", "mtotal": 15.1, "total": 16.1, "rounds": 1.3, "n060": 28, "n070": 22},
-    {"fabric": "ZHP0041A", "shade": "P182013_07", "color": "黑/MÀU ÐEN", "d060": 6.8, "d070": 10.8, "w060": "P80", "w070": "P80", "mtotal": 16.7, "total": 17.6, "rounds": 1.2, "n060": 156, "n070": 136},
+    {"fabric": "ZHP0041A", "shade": "P182013_07", "color": "黑/MÀU ÐEN", "d060": 6.8, "d070": 10.8, "w060": "P80", "w070": "P80", "mtotal": 16.7, "total": 17.6, "rounds": 1.2, "n060": 157, "n070": 136},
     {"fabric": "ZHP0041A", "shade": "P190117_02", "color": "暗紫蓝/ DARK PURPLE", "d060": 7.1, "d070": 9.8, "w060": "中位数", "w070": "中位数", "mtotal": 16.9, "total": 16.9, "rounds": 1.3, "n060": 5, "n070": 3},
 
     // ---- ZHP0045A (1) ----
@@ -1309,7 +1309,7 @@ window.FABRIC_DATA = {
     {"fabric": "ZJ10986A", "shade": "C111645_55", "color": "白TRẮNG", "d060": 6.7, "d070": null, "w060": "P80", "w070": null, "mtotal": 5.9, "total": 6.7, "rounds": 3.4, "n060": 17, "n070": null},
     {"fabric": "ZJ10986A", "shade": "P130271_01", "color": "深紅ĐỎ ĐẬM", "d060": 11.7, "d070": null, "w060": "中位数", "w070": null, "mtotal": 11.7, "total": 11.7, "rounds": 1.9, "n060": 8, "n070": null},
     {"fabric": "ZJ10986A", "shade": "P135464_25", "color": "淺灰XÁM NHẠT", "d060": 11, "d070": null, "w060": "中位数", "w070": null, "mtotal": 11, "total": 11, "rounds": 2, "n060": 7, "n070": null},
-    {"fabric": "ZJ10986A", "shade": "P135485_09", "color": "深藍", "d060": 10.5, "d070": null, "w060": "P80", "w070": null, "mtotal": 9.7, "total": 10.5, "rounds": 2.1, "n060": 143, "n070": null},
+    {"fabric": "ZJ10986A", "shade": "P135485_09", "color": "深藍", "d060": 10.4, "d070": null, "w060": "P80", "w070": null, "mtotal": 9.8, "total": 10.4, "rounds": 2.2, "n060": 144, "n070": null},
     {"fabric": "ZJ10986A", "shade": "P135485_24", "color": "深藍/XANH NAVY", "d060": 11.2, "d070": null, "w060": "中位数", "w070": null, "mtotal": 11.2, "total": 11.2, "rounds": 2, "n060": 8, "n070": null},
     {"fabric": "ZJ10986A", "shade": "P135503_29", "color": "黑/MÀU ĐEN", "d060": 11, "d070": null, "w060": "中位数", "w070": null, "mtotal": 11, "total": 11, "rounds": 2, "n060": 1, "n070": null},
     {"fabric": "ZJ10986A", "shade": "P138726_01", "color": "寶藍ĐÁ SAPPHIRE", "d060": 11.7, "d070": null, "w060": "P80", "w070": null, "mtotal": 10.8, "total": 11.7, "rounds": 1.9, "n060": 52, "n070": null},
@@ -1815,7 +1815,7 @@ window.FABRIC_DATA = {
     {"fabric": "ZJ15037A", "shade": "P211608_01", "color": "淺灰藍 - XANH LAM XÁM NHẠT", "d060": 8.3, "d070": null, "w060": "中位数", "w070": null, "mtotal": 8.3, "total": 8.3, "rounds": 2.7, "n060": 2, "n070": null},
 
     // ---- ZJ15057A (21) ----
-    {"fabric": "ZJ15057A", "shade": "P193819_01", "color": "藏蓝/NAVY", "d060": 13.2, "d070": 10.5, "w060": "P80", "w070": "P80", "mtotal": 22.7, "total": 23.7, "rounds": 0.9, "n060": 45, "n070": 39},
+    {"fabric": "ZJ15057A", "shade": "P193819_01", "color": "藏蓝/NAVY", "d060": 13.2, "d070": 10.6, "w060": "P80", "w070": "P80", "mtotal": 22.7, "total": 23.8, "rounds": 0.9, "n060": 45, "n070": 40},
     {"fabric": "ZJ15057A", "shade": "P193820_01", "color": "中灰/XÁM", "d060": 11.1, "d070": null, "w060": "P80", "w070": null, "mtotal": 10.7, "total": 11.1, "rounds": 2, "n060": 150, "n070": null},
     {"fabric": "ZJ15057A", "shade": "P193821_01", "color": "米白/ TRẮNG NGÀ", "d060": 13.4, "d070": null, "w060": "P80", "w070": null, "mtotal": 12.9, "total": 13.4, "rounds": 1.6, "n060": 179, "n070": null},
     {"fabric": "ZJ15057A", "shade": "P193823_01", "color": "深啡/ NÂU ĐẬM", "d060": 13.2, "d070": 10.8, "w060": "P80", "w070": "P80", "mtotal": 21.7, "total": 24, "rounds": 0.9, "n060": 30, "n070": 23},
@@ -1838,7 +1838,7 @@ window.FABRIC_DATA = {
     {"fabric": "ZJ15057A", "shade": "P203905_01", "color": "深绿/DARK GREEN", "d060": 13.2, "d070": 8.5, "w060": "P80", "w070": "P80", "mtotal": 20.7, "total": 21.7, "rounds": 1, "n060": 19, "n070": 18},
 
     // ---- ZJ15249A (8) ----
-    {"fabric": "ZJ15249A", "shade": "C137396_02", "color": "漂白/TRẮNG", "d060": 8.5, "d070": null, "w060": "P80", "w070": null, "mtotal": 8.1, "total": 8.5, "rounds": 2.7, "n060": 194, "n070": null},
+    {"fabric": "ZJ15249A", "shade": "C137396_02", "color": "漂白/TRẮNG", "d060": 8.5, "d070": null, "w060": "P80", "w070": null, "mtotal": 8.1, "total": 8.5, "rounds": 2.7, "n060": 195, "n070": null},
     {"fabric": "ZJ15249A", "shade": "P164808_15", "color": "寶藍/MÀU XANH NGỌC BÍCH", "d060": 11.7, "d070": null, "w060": "P80", "w070": null, "mtotal": 11.1, "total": 11.7, "rounds": 1.9, "n060": 32, "n070": null},
     {"fabric": "ZJ15249A", "shade": "P164809_04", "color": "黑/MÀU ĐEN", "d060": 12.7, "d070": null, "w060": "P80", "w070": null, "mtotal": 12, "total": 12.7, "rounds": 1.7, "n060": 315, "n070": null},
     {"fabric": "ZJ15249A", "shade": "P166157_11", "color": "卡其/BEIGE", "d060": 11.2, "d070": null, "w060": "P80", "w070": null, "mtotal": 10.7, "total": 11.2, "rounds": 2, "n060": 77, "n070": null},
@@ -1862,7 +1862,7 @@ window.FABRIC_DATA = {
     // ---- ZJ15283A (19) ----
     {"fabric": "ZJ15283A", "shade": "C137222_19", "color": "白/WHITE", "d060": 7.4, "d070": null, "w060": "P80", "w070": null, "mtotal": 7.1, "total": 7.4, "rounds": 3.1, "n060": 15, "n070": null},
     {"fabric": "ZJ15283A", "shade": "P139123_01", "color": "淺卡其/NATURAL", "d060": 13.2, "d070": null, "w060": "中位数", "w070": null, "mtotal": 13.2, "total": 13.2, "rounds": 1.7, "n060": 3, "n070": null},
-    {"fabric": "ZJ15283A", "shade": "P153363_40", "color": "黑/BLACK", "d060": 13.4, "d070": null, "w060": "P80", "w070": null, "mtotal": 12.5, "total": 13.4, "rounds": 1.6, "n060": 59, "n070": null},
+    {"fabric": "ZJ15283A", "shade": "P153363_40", "color": "黑/BLACK", "d060": 13.4, "d070": null, "w060": "P80", "w070": null, "mtotal": 12.5, "total": 13.4, "rounds": 1.6, "n060": 60, "n070": null},
     {"fabric": "ZJ15283A", "shade": "P172085_01", "color": "霧灰/LIGHT GRAY", "d060": 12.6, "d070": null, "w060": "中位数", "w070": null, "mtotal": 12.6, "total": 12.6, "rounds": 1.8, "n060": 2, "n070": null},
     {"fabric": "ZJ15283A", "shade": "P172251_02", "color": "淺粉紅 HỒNG NHẠT", "d060": 10.6, "d070": null, "w060": "中位数", "w070": null, "mtotal": 10.6, "total": 10.6, "rounds": 2.1, "n060": 1, "n070": null},
     {"fabric": "ZJ15283A", "shade": "P173285_01", "color": "木灰/KHAKI", "d060": 13.4, "d070": null, "w060": "中位数", "w070": null, "mtotal": 13.4, "total": 13.4, "rounds": 1.6, "n060": 5, "n070": null},
@@ -1870,7 +1870,7 @@ window.FABRIC_DATA = {
     {"fabric": "ZJ15283A", "shade": "P178872_04", "color": "棕啡/DARK BROWN", "d060": 16.8, "d070": null, "w060": "中位数", "w070": null, "mtotal": 16.8, "total": 16.8, "rounds": 1.3, "n060": 8, "n070": null},
     {"fabric": "ZJ15283A", "shade": "P196131_01", "color": "中灰/DARK GRAY", "d060": 15.2, "d070": null, "w060": "中位数", "w070": null, "mtotal": 15.2, "total": 15.2, "rounds": 1.4, "n060": 2, "n070": null},
     {"fabric": "ZJ15283A", "shade": "P197878_01", "color": "淺灰綠/LIGHT BLUE", "d060": 11.6, "d070": null, "w060": "中位数", "w070": null, "mtotal": 11.6, "total": 11.6, "rounds": 1.9, "n060": 1, "n070": null},
-    {"fabric": "ZJ15283A", "shade": "P204490_02", "color": "煙灰 XÁM KHÓI", "d060": 12.1, "d070": null, "w060": "P80", "w070": null, "mtotal": 11.6, "total": 12.1, "rounds": 1.8, "n060": 59, "n070": null},
+    {"fabric": "ZJ15283A", "shade": "P204490_02", "color": "煙灰 XÁM KHÓI", "d060": 12.1, "d070": null, "w060": "P80", "w070": null, "mtotal": 11.6, "total": 12.1, "rounds": 1.8, "n060": 60, "n070": null},
     {"fabric": "ZJ15283A", "shade": "P207756_01", "color": "枯綠 XANH HÉO", "d060": 10, "d070": null, "w060": "中位数", "w070": null, "mtotal": 10, "total": 10, "rounds": 2.3, "n060": 1, "n070": null},
     {"fabric": "ZJ15283A", "shade": "P207757_01", "color": "淺黃 VÀNG NHẠT", "d060": 7.3, "d070": null, "w060": "中位数", "w070": null, "mtotal": 7.3, "total": 7.3, "rounds": 3.1, "n060": 1, "n070": null},
     {"fabric": "ZJ15283A", "shade": "P207758_01", "color": "灰綠 XÁM XANH", "d060": 10.7, "d070": null, "w060": "中位数", "w070": null, "mtotal": 10.7, "total": 10.7, "rounds": 2.1, "n060": 1, "n070": null},
@@ -1913,8 +1913,8 @@ window.FABRIC_DATA = {
 
     // ---- ZJH0037A (3) ----
     {"fabric": "ZJH0037A", "shade": "P206111_01", "color": "黑/中灰 ĐEN/XÁM VỪA", "d060": 5.7, "d070": 14.2, "w060": "P80", "w070": "P80", "mtotal": 17.6, "total": 19.9, "rounds": 1.1, "n060": 15, "n070": 10},
-    {"fabric": "ZJH0037A", "shade": "P206112_01", "color": "酒紫/暗紫 TÍM RƯỢU VANG/TÍM ĐẬM", "d060": 4.8, "d070": 13, "w060": "中位数", "w070": "中位数", "mtotal": 17.8, "total": 17.8, "rounds": 1.2, "n060": 5, "n070": 3},
-    {"fabric": "ZJH0037A", "shade": "P206114_01", "color": "暗藍/灰藍XANH ĐẬM / XANH XÁM", "d060": 4.9, "d070": 13.4, "w060": "中位数", "w070": "中位数", "mtotal": 18.3, "total": 18.3, "rounds": 1.2, "n060": 5, "n070": 3},
+    {"fabric": "ZJH0037A", "shade": "P206112_01", "color": "酒紫/暗紫 TÍM RƯỢU VANG/TÍM ĐẬM", "d060": 5, "d070": 13, "w060": "中位数", "w070": "中位数", "mtotal": 18, "total": 18, "rounds": 1.2, "n060": 6, "n070": 3},
+    {"fabric": "ZJH0037A", "shade": "P206114_01", "color": "暗藍/灰藍XANH ĐẬM / XANH XÁM", "d060": 4.9, "d070": 12.8, "w060": "中位数", "w070": "中位数", "mtotal": 17.7, "total": 17.7, "rounds": 1.2, "n060": 5, "n070": 4},
 
     // ---- ZJM0411A (7) ----
     {"fabric": "ZJM0411A", "shade": "P193400_01", "color": "黑/ MÀU ÐEN", "d060": 9.7, "d070": 10.8, "w060": "P80", "w070": "中位数", "mtotal": 20.4, "total": 20.5, "rounds": 1, "n060": 11, "n070": 8},
