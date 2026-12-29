@@ -14,6 +14,10 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return "&#" +
 function intFmt(v){ return Math.round(v).toLocaleString("en-US"); }
 function dec(v){ return v.toLocaleString("en-US", {maximumFractionDigits:1}); }
 function f1(v){ return v == null ? "—" : Number(v).toFixed(1); }
+/* 每次打开/刷新都从空白开始: 清掉上次记住的内容; 刷新时同时清掉地址里的查询条件。
+   别人发来的分享链接(首次打开)仍然有效。 */
+["fl_plan","fl_params","fl_ov","fl_yield","fl_recent","fl_mode"].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+try{ if(performance.getEntriesByType("navigation")[0].type === "reload") history.replaceState(null, "", location.pathname + location.search); }catch(e){}
 function load(key){ try{ return JSON.parse(localStorage.getItem(key)); }catch(e){ return null; } }
 function save(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); }catch(e){} }
 function hl(text, term){
