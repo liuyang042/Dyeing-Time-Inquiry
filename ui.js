@@ -166,7 +166,7 @@ function planRow(x, r){
   var tail = '<td class="g2" data-l="累计 KG">' + intFmt(x.cum) + '</td><td class="g3" data-l="可走货 KG">' + intFmt(x.ship) +
              '</td><td class="g4" data-l="进度">' + x.pct + '%</td></tr>';
   if(x.type === "qa")
-    return '<tr class="qa"><td class="ck"></td><td class="dt">' + day + '</td><td class="st">后整+QA收尾</td><td class="rd">—</td><td class="g1" data-l="当日 KG">—</td>' + tail;
+    return '<tr class="qa"><td class="ck"></td><td class="dt">' + day + '</td><td class="st">' + (x.out ? "出货" : "后整+QA收尾") + '</td><td class="rd">—</td><td class="g1" data-l="当日 KG">—</td>' + tail;
   var k = x.key, T = x.tubes;
   return '<tr' + (x.edited ? ' class="ed"' : '') + '><td class="ck"><input type="checkbox" data-c="' + k + '"' + (SEL[k] ? " checked" : "") + ' aria-label="选择' + md(x.time) + '"></td>' +
     '<td class="dt">' + day + '</td><td class="st"><button type="button" data-k="' + k + '" data-v="' + Math.max(0, T - 1) + '">−</button>' +
@@ -201,12 +201,12 @@ function calc(){
   var tn = on.map(function(x){ return x.tubes; }), lo = Math.min.apply(null, tn), hi = Math.max.apply(null, tn);
   var tubesText = !has ? "—" : lo === hi ? String(lo) : lo + "–" + hi;
   var first = R.rows.filter(function(x){ return x.ship > 0; })[0];
-  var latest = due - ((end - start) / DAY + 1 + R.P) * DAY;
+  var latest = due - ((end - start) / DAY + R.P + C.SHIP_LAG) * DAY;
   var verdict = !R.full ? "按当前排产 200 天内无法完成，请增加管数" :
     R.late > 0 ? "较要求交期（" + md(due) + "）延误 " + R.late + " 天" :
     R.late < 0 ? "较要求交期（" + md(due) + "）提前 " + (-R.late) + " 天" : "与要求交期（" + md(due) + "）一致";
   var qaEnd = R.lastDye + R.P * DAY, qaSpan = span(start, qaEnd), tailSpan = span(R.lastDye + DAY, qaEnd);
-  var summary = R.full ? span(start, end) + " 染色生产（开机 " + days + " 天），后整+QA 随染随做、" + md(qaEnd) + " 全部完成，预计 " + md(R.shipDate) + " 可全数交货，" + verdict : verdict;
+  var summary = R.full ? span(start, end) + " 染色生产（开机 " + days + " 天），后整+QA 随染随做，" + (C.SHIP_LAG ? md(qaEnd) + " 全部完成，" : "") + "预计 " + md(R.shipDate) + (C.SHIP_LAG ? " " : " 全部完成并") + "可全数交货，" + verdict : verdict;
 
   /* 上方时间线与下方排程取自同一结果 */
   var head = '<div class="kpis">' + kpi("排产管数（理论最少 " + (R.min || "—") + " 管）", tubesText, "管/天") +
@@ -233,7 +233,7 @@ function calc(){
       (first ? '<span>首批可走货 <b>' + md(first.time) + '</b></span>' : '') +
       (R.P ? '<span>后整+QA收尾 <b>' + tailSpan + '</b></span>' : '') +
       '<span>最晚开染日 <b>' + (latest < now ? "已错过" : md(latest)) + '</b></span></div>' : "") +
-    '<div class="plh"><h4>逐日生产计划</h4><small>每管每天 ' + dec(r.rounds) + ' 轮；管数可单改或多选批量改。可走货 = 当日结束时已过 ' + R.P + ' 天后整+QA 的胚布 × ' + y + '</small></div>' +
+    '<div class="plh"><h4>逐日生产计划</h4><small>每管每天 ' + dec(r.rounds) + ' 轮；管数可单改或多选批量改。可走货 = 当日可出货累计（染后 ' + R.P + ' 天后整+QA，次日出货）的胚布 × ' + y + '</small></div>' +
     '<div class="bt"><span>已选 <b>' + nsel + '</b> 天，设为</span><input id="pB" type="number" min="0" inputmode="numeric" placeholder="如 2" value="' + esc(BV) + '" aria-label="批量管数"><span>管</span>' +
     '<button type="button" class="act" data-a="apply">应用</button><span class="sep"></span><button type="button" class="act" data-a="none">取消选择</button>' +
     '<button type="button" class="act" data-a="reset" title="清除所有单独调整，回到默认管数">恢复默认</button>' + (msg ? '<span class="bh">' + esc(msg) + '</span>' : '') + '</div>' +
@@ -247,7 +247,7 @@ function calc(){
   planText = "布号 " + n + " " + r.shade + " " + r.color + "\n成品 " + dec(qty) + " " + s.pU + "，胚布 " + intFmt(R.kg) + " KG（" + w + " KG/管，成品系数 " + y + "）\n" +
     summary + (R.full ? "\n排产 " + tubesText + " 管/天，开机日均投胚 " + intFmt(avg) + " KG" + (first ? "，首批可走货 " + md(first.time) : "") : "") +
     R.rows.map(function(x){
-      return "\n" + md(x.time) + (x.type === "qa" ? " 后整+QA收尾" : " " + x.tubes + "管 " + dec(r.rounds) + "轮 " + intFmt(x.get) + "KG") + " 可走货 " + intFmt(x.ship) + "KG";
+      return "\n" + md(x.time) + (x.type === "qa" ? (x.out ? " 出货" : " 后整+QA收尾") : " " + x.tubes + "管 " + dec(r.rounds) + "轮 " + intFmt(x.get) + "KG") + " 可走货 " + intFmt(x.ship) + "KG";
     }).join("");
 }
 

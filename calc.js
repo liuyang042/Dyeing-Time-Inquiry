@@ -2,6 +2,8 @@
 (function(root){
 "use strict";
 var DAY = 864e5, DEFAULT_YIELD = 0.9, MAX_DAYS = 200;
+/* 后整+QA完成后隔几天交货: 1 = 次日出货(工厂实际), 0 = 当天出货; "可走货"按实际可出货日计 */
+var SHIP_LAG = 1;
 
 /* 数字输入: "5,000"=5000 (千分位), "225,5"=225.5 (小数逗号)。
    "5.000" 可能是越南式千分位, 有歧义, 视为无效。无效返回 NaN。 */
@@ -39,11 +41,11 @@ function greigeKg(finishedKg, y){ return finishedKg / y; }
 /* 排程。o: {qtyKg 成品, load, rounds, qa 后整+QA天数, today, due (UTC毫秒), yield, overrides{日期:管数}} */
 function plan(o){
   var y = o["yield"], kg = greigeKg(o.qtyKg, y), P = Math.ceil(o.qa), ov = o.overrides || {};
-  var available = Math.floor((o.due - o.today) / DAY - o.qa), D = Math.max(available, 0);
+  var available = Math.floor((o.due - o.today) / DAY - o.qa) + 1 - SHIP_LAG, D = Math.max(available, 0);
   var need = Math.ceil(fix(kg / o.load)), each = fix(D * o.rounds);
   var min = each > 0 ? Math.ceil(need / each) : 0, tubes = min || need;
   var done = 0, cums = [0], rows = [], k;
-  function shipAt(day){ return whole(cums[Math.max(0, Math.min(day - P, cums.length - 1))] * y); }
+  function shipAt(day){ return whole(cums[Math.max(0, Math.min(day - P - SHIP_LAG, cums.length - 1))] * y); }
   function iso(t){ return new Date(t).toISOString().slice(0, 10); }
 
   for(k = 1; k <= MAX_DAYS && done < need; k++){
@@ -57,16 +59,16 @@ function plan(o){
   }
   var full = done >= need, d = rows.length;
   /* 染完后继续列出后整+QA的日期, 直到全部可走货 */
-  if(full) for(k = d + 1; k <= d + P; k++){
-    rows.push({type:"qa", time:o.today + (k - 1) * DAY, cum:kg, ship:shipAt(k), pct:100});
+  if(full) for(k = d + 1; k <= d + P + SHIP_LAG; k++){
+    rows.push({type:"qa", out:k > d + P, time:o.today + (k - 1) * DAY, cum:kg, ship:shipAt(k), pct:100});
   }
-  var lastDye = o.today + (d - 1) * DAY, shipDate = o.today + (d + P) * DAY;
+  var lastDye = o.today + (d - 1) * DAY, shipDate = o.today + (d + P - 1 + SHIP_LAG) * DAY;
   return {kg:kg, need:need, P:P, available:D, min:min, tubes:tubes, rows:rows, dyeDays:d, full:full,
           lastDye:lastDye, shipDate:shipDate, late:Math.round((shipDate - o.due) / DAY),
-          latestStart:o.due - (d + P) * DAY};
+          latestStart:o.due - (d + P - 1 + SHIP_LAG) * DAY};
 }
 
-var api = {DAY:DAY, DEFAULT_YIELD:DEFAULT_YIELD, parseNum:parseNum, positive:positive, validYield:validYield,
+var api = {SHIP_LAG:SHIP_LAG, DAY:DAY, DEFAULT_YIELD:DEFAULT_YIELD, parseNum:parseNum, positive:positive, validYield:validYield,
            whole:whole, groupByFabric:groupByFabric, cfOf:cfOf, dailyOutput:dailyOutput, greigeKg:greigeKg, plan:plan};
 if(typeof module !== "undefined" && module.exports) module.exports = api; else root.FabricCalc = api;
 })(this);

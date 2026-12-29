@@ -24,11 +24,12 @@ var R=C.plan({qtyKg:5000,load:225,rounds:2.2,qa:4,today:today,due:today+14*C.DAY
 var last=R.rows[R.rows.length-1];
 t("最少管数",R.min,2);
 t("实排染色天数",R.dyeDays,6);
-t("含后整+QA的行数",R.rows.length,10);
+t("含后整+QA与出货日的行数",R.rows.length,11);
 t("末行可走货 = 订单数",last.ship,5000);
 t("提前天数",R.late,-4);
+t("交货日 = 末行可走货日期",R.shipDate,last.time);
 var Z=C.plan({qtyKg:900,load:100,rounds:2,qa:0,today:today,due:today+5*C.DAY,"yield":0.9});
-t("后整+QA 为 0 天时当天可走货",Z.rows[Z.rows.length-1].ship,900);
+t("后整+QA 为 0 天时次日可走货",Z.rows[Z.rows.length-1].ship,900);
 document.getElementById("sum").textContent=fail?fail+" 项失败 / 共 "+total+" 项":"全部通过（"+total+" 项）";
 document.getElementById("sum").className=fail?"no":"ok";
 })();
