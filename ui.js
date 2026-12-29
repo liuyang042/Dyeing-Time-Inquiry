@@ -176,7 +176,7 @@ function planRow(x, r){
 
 function calc(){
   [].forEach.call(document.querySelectorAll(".xb"), function(b){ b.hidden = !$(b.dataset.f).value; });
-  var s = {v:4}; ids.forEach(function(i){ s[i] = $(i).value; }); save("fl_plan", s);
+  var s = {v:5}; ids.forEach(function(i){ s[i] = $(i).value; }); save("fl_plan", s);
   var n = fab(), r = n && fabrics[n][$("pC").value], y = yieldValue();
   var qty = C.positive(s.pQ), w = C.positive(s.pW), p = C.parseNum(s.pP);
   var c = n && cfOf(n), noCf = !!n && s.pU === "M" && !c, m = $("pM");
@@ -201,11 +201,11 @@ function calc(){
   var tn = on.map(function(x){ return x.tubes; }), lo = Math.min.apply(null, tn), hi = Math.max.apply(null, tn);
   var tubesText = !has ? "—" : lo === hi ? String(lo) : lo + "–" + hi;
   var first = R.rows.filter(function(x){ return x.ship > 0; })[0];
-  var latest = due - ((end - start) / DAY + R.P + C.SHIP_LAG) * DAY;
+  var latest = due - ((end - start) / DAY + R.lead) * DAY;
   var verdict = !R.full ? "按当前排产 200 天内无法完成，请增加管数" :
     R.late > 0 ? "较要求交期（" + md(due) + "）延误 " + R.late + " 天" :
     R.late < 0 ? "较要求交期（" + md(due) + "）提前 " + (-R.late) + " 天" : "与要求交期（" + md(due) + "）一致";
-  var qaEnd = R.lastDye + R.P * DAY, qaSpan = span(start, qaEnd), tailSpan = span(R.lastDye + DAY, qaEnd);
+  var tailDays = R.lead - C.SHIP_LAG, qaEnd = R.lastDye + tailDays * DAY, qaSpan = span(start, qaEnd), tailSpan = span(R.lastDye + DAY, qaEnd);
   var summary = R.full ? span(start, end) + " 染色生产（开机 " + days + " 天），后整+QA 随染随做，" + (C.SHIP_LAG ? md(qaEnd) + " 全部完成，" : "") + "预计 " + md(R.shipDate) + (C.SHIP_LAG ? " " : " 全部完成并") + "可全数交货，" + verdict : verdict;
 
   /* 上方时间线与下方排程取自同一结果 */
@@ -216,7 +216,7 @@ function calc(){
   if(!R.available) head += '<p class="warn">扣除后整+QA后已没有染色时间，请调整交货日期。下面按计划管数正推最早交期。</p>';
   head += R.full && R.available
     ? '<div class="tl"><div><span>染色开机 ' + days + ' 天（交期内可用 ' + R.available + ' 天）</span><b>' + span(start, end) + '</b></div>' +
-      '<div><span>后整+QA 随染随做' + (R.P ? '（染完后收尾 ' + R.P + ' 天）' : '') + '</span><b>' + qaSpan + '</b></div><div><span>要求交货</span><b>' + md(due) + '</b></div>' + copyBtn + '</div>'
+      '<div><span>后整+QA 随染随做' + (tailDays ? '（染完后收尾 ' + tailDays + ' 天）' : '') + '</span><b>' + qaSpan + '</b></div><div><span>要求交货</span><b>' + md(due) + '</b></div>' + copyBtn + '</div>'
     : copyBtn;
   $("pR").innerHTML = head;
 
@@ -231,9 +231,9 @@ function calc(){
     (R.full ? '<div class="facts"><span>开机日均投胚量 <b>' + intFmt(avg) + ' KG</b></span>' +
       (idle ? '<span>期间未排产 <b>' + idle + ' 天</b></span>' : '') +
       (first ? '<span>首批可走货 <b>' + md(first.time) + '</b></span>' : '') +
-      (R.P ? '<span>后整+QA收尾 <b>' + tailSpan + '</b></span>' : '') +
+      (tailDays ? '<span>后整+QA收尾 <b>' + tailSpan + '</b></span>' : '') +
       '<span>最晚开染日 <b>' + (latest < now ? "已错过" : md(latest)) + '</b></span></div>' : "") +
-    '<div class="plh"><h4>逐日生产计划</h4><small>每管每天 ' + dec(r.rounds) + ' 轮；管数可单改或多选批量改。可走货 = 当日可出货累计（染后 ' + R.P + ' 天后整+QA，次日出货）的胚布 × ' + y + '</small></div>' +
+    '<div class="plh"><h4>逐日生产计划</h4><small>每管每天 ' + dec(r.rounds) + ' 轮；管数可单改或多选批量改。可走货 = 当日可出货累计（出缸当天起后整+QA ' + R.P + ' 天，次日出货）的胚布 × ' + y + '</small></div>' +
     '<div class="bt"><span>已选 <b>' + nsel + '</b> 天，设为</span><input id="pB" type="number" min="0" inputmode="numeric" placeholder="如 2" value="' + esc(BV) + '" aria-label="批量管数"><span>管</span>' +
     '<button type="button" class="act" data-a="apply">应用</button><span class="sep"></span><button type="button" class="act" data-a="none">取消选择</button>' +
     '<button type="button" class="act" data-a="reset" title="清除所有单独调整，回到默认管数">恢复默认</button>' + (msg ? '<span class="bh">' + esc(msg) + '</span>' : '') + '</div>' +
@@ -344,7 +344,7 @@ $("pG").onchange = function(e){
 ["pQ", "pW", "pP", "pY_"].forEach(function(i){ $(i).addEventListener("focus", function(){ this.select(); }); });
 $("pX").onclick = function(){
   ["pF", "pQ", "pW", "pD"].forEach(function(i){ $(i).value = ""; });
-  $("pP").value = "4"; $("pU").value = "KG"; setYield(String(C.DEFAULT_YIELD));
+  $("pP").value = "3"; $("pU").value = "KG"; setYield(String(C.DEFAULT_YIELD));
   OV = {d:{}}; SEL = {}; BV = ""; BMSG = ""; save("fl_ov", OV); hide(); colors(); refresh();
 };
 
@@ -358,7 +358,7 @@ function fromHash(){
 }
 var sv = load("fl_plan") || {};
 if(sv.pW === undefined) sv.pW = (load("fl_params") || {}).l;
-if(sv.v !== 4) delete sv.pP;
+if(sv.v !== 5) delete sv.pP;
 ["pF", "pQ", "pW", "pP", "pD"].forEach(function(i){ if(sv[i]) $(i).value = sv[i]; });
 if(sv.pU) $("pU").value = sv.pU;
 colors(sv.pC); $("pD").min = iso(today());
