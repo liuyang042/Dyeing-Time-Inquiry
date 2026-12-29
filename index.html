@@ -78,7 +78,7 @@
 <script>
 /* data.js / cf.js 每次取最新; 改了 calc.js 或 ui.js 后把版本号改一下 */
 (function(){
-  var v="20261229", now=Date.now();
+  var v="20261229b", now=Date.now();
   [["data.js",now],["cf.js",now],["calc.js",v],["ui.js",v]].forEach(function(f){
     var s=document.createElement("script"); s.src=f[0]+"?v="+f[1]; s.async=false; document.body.appendChild(s);
   });

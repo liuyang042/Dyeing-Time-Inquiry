@@ -193,17 +193,29 @@ function calc(){
   if(OV.sig !== n + "|" + r.shade){ OV = {sig:n + "|" + r.shade, d:{}}; SEL = {}; }
   var qtyKg = s.pU === "M" ? qty / c : qty;
   var R = C.plan({qtyKg:qtyKg, load:w, rounds:r.rounds, qa:p, today:now, due:due, "yield":y, overrides:OV.d});
-  var verdict = !R.full ? "200 天内排不完，请增加管数" : R.late > 0 ? "超期 " + R.late + " 天" : R.late < 0 ? "提前 " + (-R.late) + " 天" : "刚好准时";
+  /* 以下描述一律按实际排产(含手工调整的管数)汇总, 0 管的日期不算开机 */
+  var dye = R.rows.filter(function(x){ return x.type === "dye"; });
+  var on = dye.filter(function(x){ return x.tubes > 0; }), has = on.length > 0;
+  var start = has ? on[0].time : now, end = has ? on[on.length - 1].time : now;
+  var days = on.length, idle = dye.length - days, avg = days ? R.rows[dye.length - 1].cum / days : 0;
+  var tn = on.map(function(x){ return x.tubes; }), lo = Math.min.apply(null, tn), hi = Math.max.apply(null, tn);
+  var tubesText = !has ? "—" : lo === hi ? String(lo) : lo + "–" + hi;
+  var first = R.rows.filter(function(x){ return x.ship > 0; })[0];
+  var latest = due - ((end - start) / DAY + 1 + R.P) * DAY;
+  var verdict = !R.full ? "按当前排产 200 天内无法完成，请增加管数" :
+    R.late > 0 ? "较要求交期（" + md(due) + "）延误 " + R.late + " 天" :
+    R.late < 0 ? "较要求交期（" + md(due) + "）提前 " + (-R.late) + " 天" : "与要求交期（" + md(due) + "）一致";
+  var summary = R.full ? span(start, end) + " 染色生产（开机 " + days + " 天），预计 " + md(R.shipDate) + " 具备交货条件，" + verdict : verdict;
   var qaSpan = span(R.lastDye + DAY, R.lastDye + R.P * DAY);
 
   /* 上方时间线与下方排程取自同一结果 */
-  var head = '<div class="kpis">' + kpi("最少需要", R.min || "来不及", R.min ? "管" : "") +
-    kpi("可用天数内平均落胚", R.available ? intFmt(R.kg / R.available) : "—", "KG/天") +
+  var head = '<div class="kpis">' + kpi("排产管数（理论最少 " + (R.min || "—") + " 管）", tubesText, "管/天") +
+    kpi("实际日均投胚量", days ? intFmt(avg) : "—", "KG/天") +
     kpi("待染胚布（成品÷" + y + "）", intFmt(R.kg), "KG · " + R.need + " 管次") + '</div>';
   var copyBtn = '<button type="button" class="act cpy" id="pY">复制计划</button>';
   if(!R.available) head += '<p class="warn">扣除后整+QA后已没有染色时间，请调整交货日期。下面按计划管数正推最早交期。</p>';
   head += R.full && R.available
-    ? '<div class="tl"><div><span>实排染色 ' + R.dyeDays + ' 天（可用 ' + R.available + ' 天）</span><b>' + span(now, R.lastDye) + '</b></div>' +
+    ? '<div class="tl"><div><span>染色开机 ' + days + ' 天（交期内可用 ' + R.available + ' 天）</span><b>' + span(start, end) + '</b></div>' +
       '<div><span>后整+QA ' + R.P + ' 天</span><b>' + qaSpan + '</b></div><div><span>要求交货</span><b>' + md(due) + '</b></div>' + copyBtn + '</div>'
     : copyBtn;
   $("pR").innerHTML = head;
@@ -215,10 +227,12 @@ function calc(){
   var msg = BMSG; BMSG = "";
   $("pG").hidden = false;
   $("pO").innerHTML = '<div class="vd' + (R.late > 0 || !R.full ? " bad" : "") + '">' +
-    (R.full ? span(now, R.lastDye) + ' 染色（' + R.dyeDays + ' 天），最早 ' + md(R.shipDate) + ' 可交货，' : "") + verdict + '</div>' +
-    (R.full ? '<div class="facts"><span>平均每天落胚 <b>' + intFmt(R.kg / R.dyeDays) + ' KG</b></span><span>后整+QA <b>' + qaSpan + '</b></span><span>最晚开染 <b>' +
-      (R.latestStart < now ? "已错过" : md(R.latestStart)) + '</b></span></div>' : "") +
-    '<div class="plh"><h4>逐日落胚计划</h4><small>每管每天 ' + dec(r.rounds) + ' 轮；管数可单改或多选批量改。可走货 = 当日结束时已过 ' + R.P + ' 天后整+QA 的胚布 × ' + y + '</small></div>' +
+    summary + '</div>' +
+    (R.full ? '<div class="facts"><span>开机日均投胚量 <b>' + intFmt(avg) + ' KG</b></span>' +
+      (idle ? '<span>期间未排产 <b>' + idle + ' 天</b></span>' : '') +
+      (first ? '<span>首批可走货 <b>' + md(first.time) + '</b></span>' : '') +
+      '<span>后整+QA <b>' + qaSpan + '</b></span><span>最晚开染日 <b>' + (latest < now ? "已错过" : md(latest)) + '</b></span></div>' : "") +
+    '<div class="plh"><h4>逐日生产计划</h4><small>每管每天 ' + dec(r.rounds) + ' 轮；管数可单改或多选批量改。可走货 = 当日结束时已过 ' + R.P + ' 天后整+QA 的胚布 × ' + y + '</small></div>' +
     '<div class="bt"><span>已选 <b>' + nsel + '</b> 天，设为</span><input id="pB" type="number" min="0" inputmode="numeric" placeholder="如 2" value="' + esc(BV) + '" aria-label="批量管数"><span>管</span>' +
     '<button type="button" class="act" data-a="apply">应用</button><span class="sep"></span><button type="button" class="act" data-a="none">取消选择</button>' +
     '<button type="button" class="act" data-a="reset" title="清除所有单独调整，回到默认管数">恢复默认</button>' + (msg ? '<span class="bh">' + esc(msg) + '</span>' : '') + '</div>' +
@@ -229,8 +243,8 @@ function calc(){
   var nb = $("pO").querySelector(".scroll"); if(nb) nb.scrollTop = top;
   if(focusKey){ var f = $("pO").querySelector('[data-d="' + focusKey + '"]'); if(f) f.focus(); }
 
-  planText = "布号 " + n + " " + r.shade + " " + r.color + "\n成品 " + dec(qty) + " " + s.pU + "，胚布 " + intFmt(R.kg) + " KG（" + w + " KG/管，成品系数 " + y + "）\n交期 " + md(due) + "：" +
-    (R.full ? "染色 " + span(now, R.lastDye) + "，最早 " + md(R.shipDate) + " 交货，" : "") + verdict +
+  planText = "布号 " + n + " " + r.shade + " " + r.color + "\n成品 " + dec(qty) + " " + s.pU + "，胚布 " + intFmt(R.kg) + " KG（" + w + " KG/管，成品系数 " + y + "）\n" +
+    summary + (R.full ? "\n排产 " + tubesText + " 管/天，开机日均投胚 " + intFmt(avg) + " KG" + (first ? "，首批可走货 " + md(first.time) : "") : "") +
     R.rows.map(function(x){
       return "\n" + md(x.time) + (x.type === "qa" ? " 后整+QA" : " " + x.tubes + "管 " + dec(r.rounds) + "轮 " + intFmt(x.get) + "KG") + " 可走货 " + intFmt(x.ship) + "KG";
     }).join("");
