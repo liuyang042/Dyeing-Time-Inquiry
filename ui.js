@@ -47,7 +47,7 @@ function listOf(name, term){   // 布号命中显示全部色号, 否则只显�
 function num(label, v, extra, cls){
   return '<div class="num ' + (cls || "") + (v == null ? " na" : "") + '"><span class="lbl">' + label + '</span>' + f1(v) + (extra || "") + '</div>';
 }
-function note(way, n){ return (way === "P80" ? '<i class="tag">P80</i>' : "") + (n != null ? "<small>" + n + " 样本</small>" : ""); }
+function note(way, n){ return (way === "P80" || way === "人工" ? '<i class="tag">' + way + '</i>' : "") + (n != null ? "<small>" + n + " 样本</small>" : ""); }
 function output(r){
   var kg = C.dailyOutput(params.t, params.l, r.rounds, params.y), cf = cfOf(r.fabric);
   return {kg:kg, m:cf ? C.whole(kg * cf) : null};
