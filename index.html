@@ -39,7 +39,7 @@
     <div><label for="pU">单位</label><select id="pU"><option>KG</option><option>M</option></select></div>
     <div class="w" id="pM" role="alert" hidden></div>
     <div><label for="pW">单管负载（KG/管）</label><input id="pW" type="text" inputmode="decimal" autocomplete="off" placeholder="如 225"></div>
-    <div><label for="pP">后整+QA（天）</label><input id="pP" type="text" inputmode="decimal" autocomplete="off" value="4"></div>
+    <div><label for="pP">后整+QA（出缸后天数）</label><input id="pP" type="text" inputmode="decimal" autocomplete="off" value="4"></div>
     <div class="w"><label for="pY_">成品系数（0.9 = 损耗 10%）</label><input id="pY_" type="text" inputmode="decimal" autocomplete="off"></div>
     <div class="w"><label for="pD">交货日期</label><input id="pD" type="date"><div class="ql" id="pK"><button data-d="7">7 天后</button><button data-d="14">14 天后</button><button data-d="21">21 天后</button><button data-d="30">30 天后</button></div></div>
    </div>
@@ -78,7 +78,7 @@
 <script>
 /* data.js / cf.js 每次取最新; 改了 calc.js 或 ui.js 后把版本号改一下 */
 (function(){
-  var v="20261229b", now=Date.now();
+  var v="20261229c", now=Date.now();
   [["data.js",now],["cf.js",now],["calc.js",v],["ui.js",v]].forEach(function(f){
     var s=document.createElement("script"); s.src=f[0]+"?v="+f[1]; s.async=false; document.body.appendChild(s);
   });

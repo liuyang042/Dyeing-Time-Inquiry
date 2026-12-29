@@ -166,7 +166,7 @@ function planRow(x, r){
   var tail = '<td class="g2" data-l="累计 KG">' + intFmt(x.cum) + '</td><td class="g3" data-l="可走货 KG">' + intFmt(x.ship) +
              '</td><td class="g4" data-l="进度">' + x.pct + '%</td></tr>';
   if(x.type === "qa")
-    return '<tr class="qa"><td class="ck"></td><td class="dt">' + day + '</td><td class="st">后整+QA</td><td class="rd">—</td><td class="g1" data-l="当日 KG">—</td>' + tail;
+    return '<tr class="qa"><td class="ck"></td><td class="dt">' + day + '</td><td class="st">后整+QA收尾</td><td class="rd">—</td><td class="g1" data-l="当日 KG">—</td>' + tail;
   var k = x.key, T = x.tubes;
   return '<tr' + (x.edited ? ' class="ed"' : '') + '><td class="ck"><input type="checkbox" data-c="' + k + '"' + (SEL[k] ? " checked" : "") + ' aria-label="选择' + md(x.time) + '"></td>' +
     '<td class="dt">' + day + '</td><td class="st"><button type="button" data-k="' + k + '" data-v="' + Math.max(0, T - 1) + '">−</button>' +
@@ -205,8 +205,8 @@ function calc(){
   var verdict = !R.full ? "按当前排产 200 天内无法完成，请增加管数" :
     R.late > 0 ? "较要求交期（" + md(due) + "）延误 " + R.late + " 天" :
     R.late < 0 ? "较要求交期（" + md(due) + "）提前 " + (-R.late) + " 天" : "与要求交期（" + md(due) + "）一致";
-  var summary = R.full ? span(start, end) + " 染色生产（开机 " + days + " 天），预计 " + md(R.shipDate) + " 具备交货条件，" + verdict : verdict;
-  var qaSpan = span(R.lastDye + DAY, R.lastDye + R.P * DAY);
+  var qaEnd = R.lastDye + R.P * DAY, qaSpan = span(start, qaEnd), tailSpan = span(R.lastDye + DAY, qaEnd);
+  var summary = R.full ? span(start, end) + " 染色生产（开机 " + days + " 天），后整+QA 随染随做、" + md(qaEnd) + " 全部完成，预计 " + md(R.shipDate) + " 可全数交货，" + verdict : verdict;
 
   /* 上方时间线与下方排程取自同一结果 */
   var head = '<div class="kpis">' + kpi("排产管数（理论最少 " + (R.min || "—") + " 管）", tubesText, "管/天") +
@@ -216,7 +216,7 @@ function calc(){
   if(!R.available) head += '<p class="warn">扣除后整+QA后已没有染色时间，请调整交货日期。下面按计划管数正推最早交期。</p>';
   head += R.full && R.available
     ? '<div class="tl"><div><span>染色开机 ' + days + ' 天（交期内可用 ' + R.available + ' 天）</span><b>' + span(start, end) + '</b></div>' +
-      '<div><span>后整+QA ' + R.P + ' 天</span><b>' + qaSpan + '</b></div><div><span>要求交货</span><b>' + md(due) + '</b></div>' + copyBtn + '</div>'
+      '<div><span>后整+QA 随染随做' + (R.P ? '（染完后收尾 ' + R.P + ' 天）' : '') + '</span><b>' + qaSpan + '</b></div><div><span>要求交货</span><b>' + md(due) + '</b></div>' + copyBtn + '</div>'
     : copyBtn;
   $("pR").innerHTML = head;
 
@@ -231,7 +231,8 @@ function calc(){
     (R.full ? '<div class="facts"><span>开机日均投胚量 <b>' + intFmt(avg) + ' KG</b></span>' +
       (idle ? '<span>期间未排产 <b>' + idle + ' 天</b></span>' : '') +
       (first ? '<span>首批可走货 <b>' + md(first.time) + '</b></span>' : '') +
-      '<span>后整+QA <b>' + qaSpan + '</b></span><span>最晚开染日 <b>' + (latest < now ? "已错过" : md(latest)) + '</b></span></div>' : "") +
+      (R.P ? '<span>后整+QA收尾 <b>' + tailSpan + '</b></span>' : '') +
+      '<span>最晚开染日 <b>' + (latest < now ? "已错过" : md(latest)) + '</b></span></div>' : "") +
     '<div class="plh"><h4>逐日生产计划</h4><small>每管每天 ' + dec(r.rounds) + ' 轮；管数可单改或多选批量改。可走货 = 当日结束时已过 ' + R.P + ' 天后整+QA 的胚布 × ' + y + '</small></div>' +
     '<div class="bt"><span>已选 <b>' + nsel + '</b> 天，设为</span><input id="pB" type="number" min="0" inputmode="numeric" placeholder="如 2" value="' + esc(BV) + '" aria-label="批量管数"><span>管</span>' +
     '<button type="button" class="act" data-a="apply">应用</button><span class="sep"></span><button type="button" class="act" data-a="none">取消选择</button>' +
@@ -246,7 +247,7 @@ function calc(){
   planText = "布号 " + n + " " + r.shade + " " + r.color + "\n成品 " + dec(qty) + " " + s.pU + "，胚布 " + intFmt(R.kg) + " KG（" + w + " KG/管，成品系数 " + y + "）\n" +
     summary + (R.full ? "\n排产 " + tubesText + " 管/天，开机日均投胚 " + intFmt(avg) + " KG" + (first ? "，首批可走货 " + md(first.time) : "") : "") +
     R.rows.map(function(x){
-      return "\n" + md(x.time) + (x.type === "qa" ? " 后整+QA" : " " + x.tubes + "管 " + dec(r.rounds) + "轮 " + intFmt(x.get) + "KG") + " 可走货 " + intFmt(x.ship) + "KG";
+      return "\n" + md(x.time) + (x.type === "qa" ? " 后整+QA收尾" : " " + x.tubes + "管 " + dec(r.rounds) + "轮 " + intFmt(x.get) + "KG") + " 可走货 " + intFmt(x.ship) + "KG";
     }).join("");
 }
 
