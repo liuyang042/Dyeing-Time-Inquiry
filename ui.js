@@ -165,10 +165,12 @@ function colors(keep){
 }
 function kpi(label, value, unit){ return '<div><span>' + label + '</span><b>' + value + (unit ? '<i>' + unit + '</i>' : '') + '</b></div>'; }
 
+/* 数量(进度%) + 细进度条 */
+function amt(v, p){ return intFmt(v) + '<wbr><em>(' + p + '%)</em><i class="pg" style="--p:' + p + '%"></i>'; }
+
 function planRow(x, r){
   var day = md(x.time) + '<small>周' + "日一二三四五六"[new Date(x.time).getUTCDay()] + '</small>';
-  var tail = '<td class="g2" data-l="累计 KG">' + intFmt(x.cum) + '</td><td class="g3" data-l="可走货 KG">' + intFmt(x.ship) +
-             '</td><td class="g4" data-l="进度">' + x.pct + '%</td></tr>';
+  var tail = '<td class="g2" data-l="染色累计 KG">' + amt(x.cum, x.pct) + '</td><td class="g3" data-l="可走货 KG">' + amt(x.ship, x.shipPct) + '</td></tr>';
   if(x.type === "qa")
     return '<tr class="qa"><td class="ck"></td><td class="dt">' + day + '</td><td class="st">' + (x.out ? "出货" : "后整+QA收尾") + '</td><td class="rd">—</td><td class="g1" data-l="当日 KG">—</td>' + tail;
   var k = x.key, T = x.tubes;
@@ -241,9 +243,9 @@ function calc(){
     '<div class="bt"><span>已选 <b>' + nsel + '</b> 天，设为</span><input id="pB" type="number" min="0" inputmode="numeric" placeholder="如 2" value="' + esc(BV) + '" aria-label="批量管数"><span>管</span>' +
     '<button type="button" class="act" data-a="apply">应用</button><span class="sep"></span><button type="button" class="act" data-a="none">取消选择</button>' +
     '<button type="button" class="act" data-a="reset" title="清除所有单独调整，回到默认管数">恢复默认</button>' + (msg ? '<span class="bh">' + esc(msg) + '</span>' : '') + '</div>' +
-    '<div class="scroll"><table><colgroup><col style="width:5%"><col style="width:21%"><col style="width:22%"><col style="width:8%"><col style="width:12%"><col style="width:11%"><col style="width:12%"><col style="width:9%"></colgroup>' +
+    '<div class="scroll"><table><colgroup><col style="width:5%"><col style="width:19%"><col style="width:23%"><col style="width:7%"><col style="width:12%"><col style="width:17%"><col style="width:17%"></colgroup>' +
     '<tr class="th"><th class="ck"><input type="checkbox" data-c="all"' + (allSel ? " checked" : "") + ' aria-label="全选"></th><th class="dt">日期</th><th class="st">管数</th><th class="rd">轮数</th>' +
-    '<th class="g1">当日<small>KG</small></th><th class="g2">累计<small>KG</small></th><th class="g3">可走货<small>KG</small></th><th class="g4">进度</th></tr>' +
+    '<th class="g1">当日<small>KG</small></th><th class="g2">染色累计<small>KG（染色进度）</small></th><th class="g3">可走货<small>KG（走货进度）</small></th></tr>' +
     R.rows.map(function(x){ return planRow(x, r); }).join("") + '</table></div>';
   var nb = $("pO").querySelector(".scroll"); if(nb) nb.scrollTop = top;
   if(focusKey){ var f = $("pO").querySelector('[data-d="' + focusKey + '"]'); if(f) f.focus(); }

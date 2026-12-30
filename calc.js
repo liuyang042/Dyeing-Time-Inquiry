@@ -18,6 +18,8 @@ function positive(v){ var n = parseNum(v); return n > 0 ? n : null; }
 function validYield(v){ var n = parseNum(v); return n > 0 && n <= 1 ? n : null; }
 function fix(v){ return +v.toFixed(6); }
 function whole(v){ return Math.round(fix(v)); }
+/* 进度百分比: 未真正完成时最多显示 99% */
+function pctOf(v, all){ return v >= all ? 100 : Math.min(99, Math.round(v / all * 100)); }
 
 function groupByFabric(rows){
   var g = {};
@@ -55,7 +57,7 @@ function plan(o){
     var cum = Math.min(kg, done * o.load);
     cums.push(cum);
     rows.push({type:"dye", time:t, key:key, tubes:T, get:cum - cums[k - 1], cum:cum,
-               ship:shipAt(k), pct:Math.round(cum / kg * 100), partial:b < cap - 1e-9, edited:key in ov});
+               ship:shipAt(k), pct:pctOf(cum, kg), partial:b < cap - 1e-9, edited:key in ov});
   }
   var full = done >= need, d = rows.length;
   /* 染完后继续列出后整+QA的日期, 直到全部可走货 */
@@ -64,6 +66,8 @@ function plan(o){
     var i = k - d, even = i >= P ? total : whole(base + (total - base) * i / P);
     rows.push({type:"qa", out:i > P, time:o.today + (k - 1) * DAY, cum:kg, ship:Math.min(even, shipAt(k)), pct:100});
   }
+  /* pct = 染色进度(累计投胚÷胚布), shipPct = 走货进度(可走货÷订单成品) */
+  rows.forEach(function(x){ x.shipPct = pctOf(x.ship, total); });
   var lastDye = o.today + (d - 1) * DAY, shipDate = o.today + (d + P) * DAY;
   return {kg:kg, need:need, P:P, available:D, min:min, tubes:tubes, rows:rows, dyeDays:d, full:full,
           lastDye:lastDye, shipDate:shipDate, late:Math.round((shipDate - o.due) / DAY),
