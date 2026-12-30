@@ -485,12 +485,11 @@ window.FABRIC_DATA = {
     {"fabric": "OJ08248A", "shade": "P208897_01", "color": "浅蓝/LIGHT BLUE", "d060": 7.1, "d070": null, "w060": "P80", "w070": null, "mtotal": 6.5, "total": 7.1, "rounds": 3.2, "n060": 11, "n070": null},
     {"fabric": "OJ08248A", "shade": "P209677_02", "color": "淺藍/BLUE", "d060": 9.5, "d070": null, "w060": "P80", "w070": null, "mtotal": 9, "total": 9.5, "rounds": 2.4, "n060": 10, "n070": null},
 
-    // ---- OJ08349A (13) ----
+    // ---- OJ08349A (12) ----
     {"fabric": "OJ08349A", "shade": "P167379_20", "color": "中灰/MÀU XÁM VỪA", "d060": 13, "d070": null, "w060": "P80", "w070": null, "mtotal": 11.8, "total": 13, "rounds": 1.7, "n060": 176, "n070": null},
     {"fabric": "OJ08349A", "shade": "P168533_10", "color": "宝蓝/MÀU XANH THAN", "d060": 13.5, "d070": null, "w060": "P80", "w070": null, "mtotal": 12, "total": 13.5, "rounds": 1.6, "n060": 160, "n070": null},
     {"fabric": "OJ08349A", "shade": "P171931_01", "color": "暗酒紫 MÀU TÍM RƯỢU VANG ĐẬM", "d060": 13.7, "d070": null, "w060": "P80", "w070": null, "mtotal": 13, "total": 13.7, "rounds": 1.6, "n060": 26, "n070": null},
     {"fabric": "OJ08349A", "shade": "P172126_01", "color": "褐色/NATURAL", "d060": 13.8, "d070": null, "w060": "P80", "w070": null, "mtotal": 13, "total": 13.8, "rounds": 1.6, "n060": 117, "n070": null},
-    {"fabric": "OJ08349A", "shade": "P172186_01", "color": "灰綠XÁM XANH", "d060": 9, "d070": null, "w060": "中位数", "w070": null, "mtotal": 9, "total": 9, "rounds": 2.5, "n060": 1, "n070": null},
     {"fabric": "OJ08349A", "shade": "P172186_02", "color": "灰綠XÁM XANH", "d060": 13.4, "d070": null, "w060": "P80", "w070": null, "mtotal": 12, "total": 13.4, "rounds": 1.6, "n060": 17, "n070": null},
     {"fabric": "OJ08349A", "shade": "P172981_02", "color": "酒啡红/ DARK BROWN", "d060": 13.6, "d070": null, "w060": "P80", "w070": null, "mtotal": 12.5, "total": 13.6, "rounds": 1.6, "n060": 96, "n070": null},
     {"fabric": "OJ08349A", "shade": "P173026_01", "color": "杏黃杏黃MÀU VÀNG MƠ", "d060": 10.9, "d070": null, "w060": "P80", "w070": null, "mtotal": 10.7, "total": 10.9, "rounds": 2.1, "n060": 29, "n070": null},
