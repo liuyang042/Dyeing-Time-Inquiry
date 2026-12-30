@@ -165,12 +165,15 @@ function colors(keep){
 }
 function kpi(label, value, unit){ return '<div><span>' + label + '</span><b>' + value + (unit ? '<i>' + unit + '</i>' : '') + '</b></div>'; }
 
-/* 数量(进度%) + 细进度条 */
-function amt(v, p){ return intFmt(v) + '<wbr><em>(' + p + '%)</em><i class="pg" style="--p:' + p + '%"></i>'; }
+/* 排程表单元格: 数量(进度%); show=false 时留空 (手机端连标题一起隐藏) */
+function cell(cls, label, v, p, show){
+  return '<td class="' + cls + '"' + (show ? ' data-l="' + label + '">' + intFmt(v) + '<wbr><em>(' + p + '%)</em>' : '>') + '</td>';
+}
 
-function planRow(x, r){
+/* dyed: 之前的日期染色累计已到 100%, 本行不再显示 */
+function planRow(x, r, dyed){
   var day = md(x.time) + '<small>周' + "日一二三四五六"[new Date(x.time).getUTCDay()] + '</small>';
-  var tail = '<td class="g2" data-l="染色累计 KG">' + amt(x.cum, x.pct) + '</td><td class="g3" data-l="可走货 KG">' + amt(x.ship, x.shipPct) + '</td></tr>';
+  var tail = cell("g2", "染色累计(KG)", x.cum, x.pct, !dyed) + cell("g3", "可走货(KG)", x.ship, x.shipPct, x.ship > 0) + '</tr>';
   if(x.type === "qa")
     return '<tr class="qa"><td class="ck"></td><td class="dt">' + day + '</td><td class="st">' + (x.out ? "出货" : "后整+QA收尾") + '</td><td class="rd">—</td><td class="g1" data-l="当日 KG">—</td>' + tail;
   var k = x.key, T = x.tubes;
@@ -245,8 +248,8 @@ function calc(){
     '<button type="button" class="act" data-a="reset" title="清除所有单独调整，回到默认管数">恢复默认</button>' + (msg ? '<span class="bh">' + esc(msg) + '</span>' : '') + '</div>' +
     '<div class="scroll"><table><colgroup><col style="width:5%"><col style="width:19%"><col style="width:23%"><col style="width:7%"><col style="width:12%"><col style="width:17%"><col style="width:17%"></colgroup>' +
     '<tr class="th"><th class="ck"><input type="checkbox" data-c="all"' + (allSel ? " checked" : "") + ' aria-label="全选"></th><th class="dt">日期</th><th class="st">管数</th><th class="rd">轮数</th>' +
-    '<th class="g1">当日<small>KG</small></th><th class="g2">染色累计<small>KG（染色进度）</small></th><th class="g3">可走货<small>KG（走货进度）</small></th></tr>' +
-    R.rows.map(function(x){ return planRow(x, r); }).join("") + '</table></div>';
+    '<th class="g1">当日<span>(KG)</span></th><th class="g2">染色累计<span>(KG)</span></th><th class="g3">可走货<span>(KG)</span></th></tr>' +
+    R.rows.map(function(x, i){ return planRow(x, r, i > 0 && R.rows[i - 1].pct >= 100); }).join("") + '</table></div>';
   var nb = $("pO").querySelector(".scroll"); if(nb) nb.scrollTop = top;
   if(focusKey){ var f = $("pO").querySelector('[data-d="' + focusKey + '"]'); if(f) f.focus(); }
 

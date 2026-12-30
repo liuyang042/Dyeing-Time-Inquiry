@@ -184,11 +184,11 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:18px 8px 40px;l
 .st input{width:48px;height:30px;margin:0 2px;font-size:14px}
 .st button{width:27px;height:30px;border:0;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-size:17px;cursor:pointer;padding:0}
 #pG td small{font-size:10px;color:var(--sub);margin-left:3px}
-#pG th small{display:block;font-size:10px}
-#pG .g2{--bar:var(--blue);--ink:var(--blue)}
-#pG .g3{--bar:var(--pop);--ink:var(--green)}
+#pG th.g1,#pG th.g2,#pG th.g3{white-space:normal;word-break:keep-all}
+#pG th span{display:inline-block}
+#pG .g2{--ink:var(--blue)}
+#pG .g3{--ink:var(--green)}
 #pG td em{font-style:normal;font-size:11px;font-weight:600;color:var(--ink);white-space:nowrap;margin-left:2px}
-.pg{display:block;height:3px;margin-top:3px;border-radius:2px;background:linear-gradient(90deg,var(--bar) var(--p),var(--line) 0)}
 #pG input[type=checkbox]{width:16px;height:16px;accent-color:var(--pop)}
 #pG tr.ed td{background:var(--green-soft)}
 #pG tr.ed .ck{box-shadow:inset 2px 0 0 var(--pop)}
